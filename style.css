@@ -314,3 +314,51 @@ nav a.active {
     width: 100%; 
 }
 }
+
+#note {
+  color: red;   
+  font-weight: bold;
+}
+
+
+.feedback-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+}
+
+.feedback-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 240px;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+
+.feedback-card:hover {
+  border-color: #111;
+}
+
+.feedback-card span {
+  font-weight: bold;
+  color: #b8860b;
+}
+
+.feedback-card h3 {
+  font-size: 18px;
+  color: #111;
+}
+
+.feedback-card p {
+  color: #222;
+}
+
+@media (max-width: 600px) {
+  .feedback-card { width: 100%; }
+
+}
