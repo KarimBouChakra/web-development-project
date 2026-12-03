@@ -1,0 +1,14 @@
+[
+  {"id":1,"name":"T-Shirt","category":"men","price":15,"hex":"#d9d9d9","image":"images/tshirt-men.jpg","description":"A soft cotton t-shirt for every day.","colors":["Black","White","Green","Blue"],"sizes":["S","M","L","XL"]},
+  {"id":2,"name":"Jacket","category":"men","price":55,"hex":"#3b4a5a","image":"images/jacket-men.jpg","description":"A strong jacket that goes with everything.","colors":["Black","White","Green","Blue"],"sizes":["M","L","XL"]},
+  {"id":3,"name":"Hoodie","category":"men","price":40,"hex":"#556b2f","image":"images/hoodie-men.jpg","description":"Warm and comfy for cold evenings.","colors":["Black","White","Green","Blue"],"sizes":["S","M","L","XL"]},
+  {"id":4,"name":"Jeans","category":"men","price":45,"hex":"#6c8ebf","image":"images/jeans-men.jpg","description":"Comfortable jeans with a good fit.","colors":["Black","White","Green","Blue"],"sizes":["S","M","L","XL"]},
+  {"id":5,"name":"Shorts","category":"men","price":25,"hex":"#333333","image":"images/shorts-men.jpg","description":"Light shorts for hot days.","colors":["Black","White","Green","Blue"],"sizes":["S","M","L","XL"]},
+  {"id":6,"name":"Sweater","category":"men","price":38,"hex":"#c9b79c","image":"images/sweater-men.jpg","description":"A soft sweater for the cold months.","colors":["Black","White","Green","Blue"],"sizes":["S","M","L","XL"]},
+  {"id":7,"name":"Dress","category":"women","price":45,"hex":"#f4c2c2","image":"images/dress-women.jpg","description":"Light and flowy, made for sunny days.","colors":["Black","White","Green","Blue"],"sizes":["XS","S","M","L"]},
+  {"id":8,"name":"Cardigan","category":"women","price":38,"hex":"#c9b79c","image":"images/cardigan-women.jpg","description":"A gentle knit cardigan to wear over anything.","colors":["Black","White","Green","Blue"],"sizes":["S","M","L"]},
+  {"id":9,"name":"Jeans","category":"women","price":50,"hex":"#6c8ebf","image":"images/jeans-women.jpg","description":"Comfortable high-waist jeans.","colors":["Black","White","Green","Blue"],"sizes":["XS","S","M","L","XL"]},
+  {"id":10,"name":"T-Shirt","category":"women","price":15,"hex":"#ffffff","image":"images/tshirt-women.jpg","description":"A soft and simple t-shirt.","colors":["Black","White","Green","Blue"],"sizes":["XS","S","M","L"]},
+  {"id":11,"name":"Hoodie","category":"women","price":40,"hex":"#7a9e7e","image":"images/hoodie-women.jpg","description":"A cozy hoodie in a relaxed fit.","colors":["Black","White","Green","Blue"],"sizes":["XS","S","M","L"]},
+  {"id":12,"name":"Skirt","category":"women","price":30,"hex":"#222222","image":"images/skirt-women.jpg","description":"A simple skirt that goes with everything.","colors":["Black","White","Green","Blue"],"sizes":["XS","S","M","L"]}
+]
