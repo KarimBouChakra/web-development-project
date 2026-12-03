@@ -74,6 +74,7 @@ main {
     border: none; 
     font-size: 16px; 
     cursor: pointer; 
+    border-radius: 8px;
 }
 
 .btn:hover { 
@@ -211,6 +212,10 @@ footer {
   display: flex;
   gap: 20px;
 } 
+.input-field{
+    border-radius: 8px;
+    border: 3px solid #e0b36a;
+}
 
 
 @media (max-width: 600px) {
