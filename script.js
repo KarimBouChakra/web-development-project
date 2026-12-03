@@ -1,10 +1,9 @@
-
 async function loadProducts() {
 
     const response = await fetch("products.json");
     const products = await response.json();
 
-    // Display men's products
+    
     const menContainer = document.getElementById("men-list");
 
     if (menContainer) {
@@ -15,7 +14,7 @@ async function loadProducts() {
         displayProducts(menProducts, menContainer);
     }
 
-    // Display women's products
+    
     const womenContainer = document.getElementById("women-list");
 
     if (womenContainer) {
@@ -26,7 +25,7 @@ async function loadProducts() {
         displayProducts(womenProducts, womenContainer);
     }
 
-    // Display new arrivals on homepage
+    
     const homeContainer = document.getElementById("home-list");
 
     if (homeContainer) {

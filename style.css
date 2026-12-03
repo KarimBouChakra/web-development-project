@@ -104,18 +104,24 @@ main {
     gap: 24px; 
 }
 
-.card { 
-    display: flex; 
-    flex-direction: column; 
-    width: 240px; 
-    background: var(--white); 
-    border: 1px solid var(--border); 
-    text-align: left; 
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 240px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;           
+  text-align: left;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.card:hover { 
-    border-color: var(--black); 
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+  border-color: var(--black);
 }
 
 .img { 
@@ -307,4 +313,52 @@ nav a.active {
   .detail .img, .detail .info { 
     width: 100%; 
 }
+}
+
+#note {
+  color: red;   
+  font-weight: bold;
+}
+
+
+.feedback-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+}
+
+.feedback-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 240px;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+
+.feedback-card:hover {
+  border-color: #111;
+}
+
+.feedback-card span {
+  font-weight: bold;
+  color: #b8860b;
+}
+
+.feedback-card h3 {
+  font-size: 18px;
+  color: #111;
+}
+
+.feedback-card p {
+  color: #222;
+}
+
+@media (max-width: 600px) {
+  .feedback-card { width: 100%; }
+
 }

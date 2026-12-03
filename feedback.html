@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LABESNI | Feedback</title>
-  <link rel="stylesheet" href="style.css"> 
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="products.js" defer></script>
+  <script src="feedback.js" defer></script>
 </head>
 <body>
   <header>
@@ -21,7 +22,8 @@
   </header>
   <main class="section">
     <h1>Your Feedback </h1>
-    <p>Share your thoughts with us!</p>
+    <h2>Share your thoughts with us!</h2>
+    <h2 id="note"></h2>
     <div class="form">
       <label for="name">Your name</label>
       <input id="name" type="text" placeholder="Your name" class="input-field">
@@ -30,7 +32,6 @@
       <label for="feedback">Feedback</label>
       <textarea id="feedback" rows="4" class="input-field"></textarea>
       <button class="btn" id="send-btn" type="button">Send</button>
-      <p id="note"></p>
     </div>
   </main>
   <footer>
