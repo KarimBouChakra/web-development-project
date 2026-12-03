@@ -1,10 +1,9 @@
-
 async function loadProducts() {
 
     const response = await fetch("products.json");
     const products = await response.json();
 
-    // Display men's products
+    
     const menContainer = document.getElementById("men-list");
 
     if (menContainer) {
@@ -15,7 +14,7 @@ async function loadProducts() {
         displayProducts(menProducts, menContainer);
     }
 
-    // Display women's products
+    
     const womenContainer = document.getElementById("women-list");
 
     if (womenContainer) {
@@ -26,7 +25,7 @@ async function loadProducts() {
         displayProducts(womenProducts, womenContainer);
     }
 
-    // Display new arrivals on homepage
+    
     const homeContainer = document.getElementById("home-list");
 
     if (homeContainer) {
@@ -68,3 +67,56 @@ function displayProducts(products, container) {
 }
 
 loadProducts();
+
+
+
+
+async function setupShop() {
+  const searchInput = document.getElementById("search");
+  const priceFilter = document.getElementById("price-filter");
+
+  
+  if (!searchInput || !priceFilter) return;
+
+  
+  let container = document.getElementById("men-list");
+  let category = "men";
+  if (!container) {
+    container = document.getElementById("women-list");
+    category = "women";
+  }
+  if (!container) return;
+
+
+  const response = await fetch("products.json");
+  const products = await response.json();
+  const list = products.filter(product => product.category === category);
+
+  
+  function update() {
+    const text = searchInput.value.toLowerCase().trim();
+    const limit = priceFilter.value;
+
+    const result = list.filter(product => {
+      let priceOk = true;
+      if (limit === "low") priceOk = product.price < 40;
+      if (limit === "high") priceOk = product.price >= 40;
+
+      const nameOk = product.name.toLowerCase().includes(text);
+      return priceOk && nameOk;
+    });
+
+    
+    displayProducts(result, container);
+
+    
+    if (result.length === 0) {
+      container.innerHTML = "<p>No products match your search.</p>";
+    }
+  }
+
+  searchInput.addEventListener("input", update);
+  priceFilter.addEventListener("change", update);
+}
+
+setupShop();
