@@ -4,13 +4,25 @@
     padding: 0; 
 }
 
+:root {
+  --black: #111;        
+  --white: #fff;        
+  --text: #222;         
+  --bg: #faf7f2;        
+  --gold: #e0b36a;      
+  --sand: #e8dccb;      
+  --border: #ddd;       
+  --price: #b8860b;     
+  --footer-text: #ccc;  
+}
+
 body { 
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   font-family: Arial, sans-serif; 
-  color: #222; 
-  background: #faf7f2; 
+  color: var(--text); 
+  background: var(--bg); 
   line-height: 1.5; 
 }
 
@@ -26,8 +38,8 @@ header {
     flex-wrap: wrap; 
     gap: 10px; 
     padding: 16px 40px; 
-    background: #111; 
-    color: #fff; 
+    background: var(--black); 
+    color: var(--white); 
 }
 
 .logo { 
@@ -41,7 +53,7 @@ nav {
      gap: 20px; 
     }
 nav a:hover { 
-    color: #e0b36a; 
+    color: var(--gold); 
 }
 
 main { 
@@ -57,20 +69,23 @@ main {
     text-align: center; 
 }
 
-.text { 
-    max-width: 600px; 
+.text {
+  max-width: 600px;
+  text-align: center;    
+  line-height: 1.7;     
+  margin-bottom: 16px;  
 }
 
 .hero { 
     min-height: 60vh; 
     justify-content: center; 
-    background: #e8dccb; 
+    background: var(--sand); 
 }
 
 .btn { 
     padding: 12px 24px; 
-    background: #111; 
-    color: #fff; 
+    background: var(--black); 
+    color: var(--white); 
     border: none; 
     font-size: 16px; 
     cursor: pointer; 
@@ -78,8 +93,8 @@ main {
 }
 
 .btn:hover { 
-    background: #e0b36a; 
-    color: #111; 
+    background: var(--gold); 
+    color: var(--black); 
 }
 
 .cards { 
@@ -93,13 +108,13 @@ main {
     display: flex; 
     flex-direction: column; 
     width: 240px; 
-    background: #fff; 
-    border: 1px solid #ddd; 
+    background: var(--white); 
+    border: 1px solid var(--border); 
     text-align: left; 
 }
 
 .card:hover { 
-    border-color: #111; 
+    border-color: var(--black); 
 }
 
 .img { 
@@ -115,7 +130,7 @@ main {
 
 .price { 
     font-weight: bold; 
-    color: #b8860b; 
+    color: var(--price); 
 }
 
 .detail { 
@@ -167,8 +182,8 @@ select, input, textarea {
     width: 100%; 
     max-width: 600px; 
     padding: 14px; 
-    background: #fff; 
-    border: 1px solid #ddd; 
+    background: var(--white); 
+    border: 1px solid var(--border); 
 }
 
 .filters { 
@@ -186,15 +201,15 @@ select, input, textarea {
 .small { 
     width: 28px; 
     height: 28px; 
-    background: #fff; 
-    border: 1px solid #111; 
+    background: var(--white); 
+    border: 1px solid var(--black); 
     cursor: pointer; 
 }
 
 .light { 
-    background: #fff; 
-    color: #111; 
-    border: 1px solid #111; 
+    background: var(--white); 
+    color: var(--black); 
+    border: 1px solid var(--black); 
 }
 
 .row { 
@@ -203,8 +218,8 @@ select, input, textarea {
 
 footer { 
     padding: 20px; 
-    background: #111; 
-    color: #ccc; 
+    background: var(--black); 
+    color: var(--footer-text); 
     text-align: center; 
 }
 
@@ -214,10 +229,71 @@ footer {
 } 
 .input-field{
     border-radius: 8px;
-    border: 3px solid #e0b36a;
+    border: 3px solid var(--gold);
 }
 
 
+
+nav a.active {
+  border-bottom: 2px solid currentColor;
+}
+
+
+.text {
+  max-width: 600px;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+
+.about-story {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  max-width: 1000px;
+  margin: 0 auto 50px;
+}
+
+
+.about-text,
+.about-img {
+  flex: 1;
+  min-width: 0;
+}
+
+.about-text .text {
+  text-align: left;
+}
+
+.about-img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;   
+  border-radius: 6px;
+}
+
+
+.values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto 50px;
+}
+
+.value-card {
+  flex: 1 1 200px;
+  padding: 20px;
+  border-radius: 6px;
+  text-align: center;
+}
+
+
+@media (max-width: 768px) {
+  .about-story {
+    flex-direction: column;
+  }
+}
 @media (max-width: 600px) {
   header { 
     flex-direction: column; 
@@ -231,4 +307,3 @@ footer {
     width: 100%; 
 }
 }
-

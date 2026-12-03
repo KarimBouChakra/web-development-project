@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="About LABESNI: everyday basics from Beirut that all match each other.">
   <title>LABESNI | About</title>
   <link rel="stylesheet" href="style.css">
   <script src="products.json" defer></script>
@@ -11,26 +12,60 @@
 <body>
   <header>
     <a href="index.html" class="logo">LABESNI</a>
-    <nav>
+    <nav aria-label="Main">
       <a href="index.html">Home</a>
       <a href="men.html">Men</a>
       <a href="women.html">Women</a>
-      <a href="about.html">About</a>
+      <a href="about.html" class="active" aria-current="page">About</a>
       <a href="feedback.html">Feedback</a>
       <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
     </nav>
   </header>
+
   <main class="section">
     <h1>About LABESNI</h1>
-    <p class="text">LABESNI (لبّسني) means "dress me". We started with one simple idea: clothes should be comfortable, affordable and easy to wear.</p>
-    <p class="text">We pick soft fabrics and simple designs so you can look good without thinking too hard about it.</p>
-    <h2>What we care about</h2>
-    <ul class="text">
-      <li>Comfort first</li>
-      <li>Fair prices</li>
-      <li>Simple styles that last</li>
-    </ul>
+
+    <!-- Our story: text on the left, image on the right -->
+    <section class="about-story">
+      <div class="about-text">
+        <p class="text">LABESNI (<span lang="ar" dir="rtl">لبّسني</span>) is Lebanese for "dress me", what you say when you're running late and just need someone to hand you an outfit that works.</p>
+        <p class="text">That's the idea behind every piece we make: everyday basics in neutral colors that match each other, so getting dressed takes a minute, not twenty.</p>
+        <p class="text">Started in Beirut in 2026 by four university students who were tired of choosing between clothes that look good and clothes that feel good.</p>
+      </div>
+      <img src="images\About us.jpg" alt="Folded LABESNI clothes on a wooden shelf" class="about-img">
+    </section>
+
+    <!-- What makes us different: 3 cards -->
+    <section>
+      <h2>Why LABESNI</h2>
+      <div class="values">
+        <div class="value-card">
+          <h3>Mix and match</h3>
+          <p>Every piece comes in the same neutral palette, so everything goes with everything.</p>
+        </div>
+        <div class="value-card">
+          <h3>Made to be worn daily</h3>
+          <p>Heavyweight cotton and soft knits that keep their shape after many washes.</p>
+        </div>
+        <div class="value-card">
+          <h3>Student prices</h3>
+          <p>Most pieces are under $60, because good basics shouldn't be a luxury.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- The people behind the project -->
+    <section>
+      <h2>Meet the team</h2>
+      <div class="values">
+        <div class="value-card"><h3>Adam Hareb</h3><p>Computer Science</p></div>
+        <div class="value-card"><h3>Majed Jradi</h3><p>Computer Science</p></div>
+        <div class="value-card"><h3>Karim Bou Chakra</h3><p>Computer Science</p></div>
+        <div class="value-card"><h3>Mohammad Chaker</h3><p>Computer Science</p></div>
+      </div>
+    </section>
   </main>
+
   <footer>
     <p>&copy; 2026 LABESNI. Wear what feels like you.</p>
   </footer>
