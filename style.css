@@ -104,18 +104,24 @@ main {
     gap: 24px; 
 }
 
-.card { 
-    display: flex; 
-    flex-direction: column; 
-    width: 240px; 
-    background: var(--white); 
-    border: 1px solid var(--border); 
-    text-align: left; 
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 240px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;           
+  text-align: left;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.card:hover { 
-    border-color: var(--black); 
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+  border-color: var(--black);
 }
 
 .img { 
