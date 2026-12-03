@@ -68,3 +68,25 @@ function displayProducts(products, container) {
 }
 
 loadProducts();
+let applyBtn = document.getElementById("apply-btn");
+ applyBtn.addEventListener("click", function() {
+        let code = document.getElementById("code").value;
+        let total = document.getElementById("total");
+        let message = document.getElementById("code-msg");
+
+        if (code === "LABESNI10") {
+            let currentTotal = Number(total.textContent);
+            let discount = currentTotal * 0.10;
+            let newTotal = currentTotal - discount;
+            total.textContent = newTotal.toFixed(2);
+            message.textContent = "10% discount applied successfully!";
+            message.style.color = "green";
+        } else if (code==="") {
+            message.textContent = "Please enter your discount code!";
+            message.style.color= "red";
+        } else{
+            message.textContent = "Invalid discount code!";
+            message.style.color = "red";
+        }
+
+    });
