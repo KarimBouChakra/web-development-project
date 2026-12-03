@@ -11,9 +11,9 @@
   --bg: #faf7f2;        
   --gold: #e0b36a;      
   --sand: #e8dccb;      
-  --border: #ddd;       
-  --price: #b8860b;     
-  --footer-text: #ccc;  
+  --border: #e2dace;      
+  --price: #8a6416;  
+ --footer-text: #cfc6b8;
 }
 
 body { 
@@ -111,6 +111,7 @@ main {
     background: var(--white); 
     border: 1px solid var(--border); 
     text-align: left; 
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .card:hover { 
