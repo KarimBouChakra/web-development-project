@@ -117,8 +117,36 @@ async function setupShop() {
 }
 
 setupShop();
+async function showProduct() {
 
+    const response = await fetch("products.json");
+    const products = await response.json();
 
+    // Get the ID from the URL
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+
+    // Find the selected product
+    const product = products.find(p => p.id == id);
+
+    if (!product) {
+        document.getElementById("product-name").textContent = "Product not found";
+        return;
+    }
+
+    // Display product information
+    document.getElementById("product-img").innerHTML =
+        `<img src="${product.image}" alt="${product.name}">`;
+
+    document.getElementById("product-name").textContent = product.name;
+
+    document.getElementById("product-price").textContent = product.price;
+
+    document.getElementById("product-desc").textContent = product.description;
+}
+if (document.getElementById("product-img")) {
+    showProduct();
+}
 
 let applyBtn = document.getElementById("apply-btn");
  applyBtn.addEventListener("click", function() {
