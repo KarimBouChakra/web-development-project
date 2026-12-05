@@ -329,6 +329,11 @@ nav a.active {
   width: 100%;
 }
 
+.feedback-container h2 {
+  width: 100%;
+  text-align: center;
+}
+
 .feedback-card {
   display: flex;
   flex-direction: column;

@@ -6,6 +6,7 @@
   <title>LABESNI | Product</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
+  <script src="feedback.js" defer></script>
 </head>
 <body>
   <header>
@@ -19,7 +20,7 @@
       <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
     </nav>
   </header>
-  <main class="detail">
+  <main id="details" class="detail">
     <div class="img" id="product-img"></div>
     <div class="info">
       <h1 id="product-name"></h1>
@@ -32,6 +33,8 @@
       <button class="btn" id="add-btn" type="button">Add to Cart</button>
       <p id="product-msg"></p>
     </div>
+    <h2>Customer Feedback</h2>
+    <div class="feedback-container" data-product-id=""></div>
   </main>
   <footer>
     <p>&copy; 2026 LABESNI. Wear what feels like you.</p>

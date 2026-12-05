@@ -8,24 +8,43 @@ let note = document.getElementById("note");
 const dummyFeedbacks = [
     {
         name: "Sara",
-        product: "Classic Leather Jacket",
-        category: "men",
-        feedback: "Great quality, fits perfectly!",
+        product: "Dress (women)",
+        productId: 7,
+        category: "women",
+        feedback: "Beautiful dress! The fabric is lightweight and comfortable, perfect for sunny days.",
         date: "2026-11-20T10:00:00"
     },
     {
-        name: "Omar",
-        product: "Slim Fit Jeans",
+        name: "Mohammad",
+        product: "Hoodie (men)",
+        productId: 3,
         category: "men",
-        feedback: "Comfortable and the delivery was fast.",
-        date: "2026-11-25T14:30:00"
+        feedback: "Really warm and comfortable. The quality is excellent for the price!",
+        date: "2026-11-22T14:30:00"
     },
     {
         name: "Lina",
-        product: "Cotton Shirt",
+        product: "Jeans (women)",
+        productId: 9,
         category: "women",
-        feedback: "Nice fabric, I'll order again.",
-        date: "2026-12-01T09:15:00"
+        feedback: "I love the high-waist design. They fit perfectly and look amazing!",
+        date: "2026-11-25T11:15:00"
+    },
+    {
+        name: "Ahmad",
+        product: "Jacket (men)",
+        productId: 2,
+        category: "men",
+        feedback: "Great jacket! The material feels strong and durable, and it looks stylish.",
+        date: "2026-11-28T16:45:00"
+    },
+    {
+        name: "Maya",
+        product: "Cardigan (women)",
+        productId: 8,
+        category: "women",
+        feedback: "So soft and elegant! It goes perfectly with almost everything in my wardrobe.",
+        date: "2026-12-01T09:20:00"
     }
 ];
 
@@ -43,7 +62,7 @@ fetch("products.json")
                 option.textContent = item.name + " (" + item.category + ")"
                 option.dataset.category = item.category
 
-               productSelect.appendChild(option);
+                productSelect.appendChild(option);
             });
         }
     });
@@ -91,23 +110,40 @@ function addFeedback(newFeedback) {
 
 function displayFeedbacks() {
     let feedbackContainer = document.querySelector(".feedback-container");
-    let feedbackList = JSON.parse(localStorage.getItem("feedbackList") || "[]");
-
     if (!feedbackContainer) {
         return;
     }
 
+    let feedbackList = JSON.parse(localStorage.getItem("feedbackList") || "[]");
+
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+
     let category = feedbackContainer.dataset.category;
-    const allFeedbacks = [...dummyFeedbacks, ...feedbackList];
     feedbackContainer.innerHTML = "";
 
-    const filteredFeedbacks = allFeedbacks.filter(item =>
-        item.category === category
-    );
+    const allFeedbacks = [...dummyFeedbacks, ...feedbackList];
+    let filteredFeedbacks
 
-    const Feedbacks = filteredFeedbacks.slice(-5);
+    if (id) {
+        filteredFeedbacks = allFeedbacks.filter(item =>
+            String(item.productId) === String(id)
+        )
+    } else {
+        filteredFeedbacks = allFeedbacks.filter(item =>
+            item.category === category
+        )
+        filteredFeedbacks = filteredFeedbacks.slice(-5);
+    }
 
-    Feedbacks.forEach(feedback => {
+    if (filteredFeedbacks.length !== 0) {
+        const heading = document.createElement("h2");
+        heading.textContent = "Customer Feedbacks";
+        feedbackContainer.appendChild(heading);
+    }
+
+
+    filteredFeedbacks.forEach(feedback => {
         const card = document.createElement("div");
         card.classList.add("feedback-card");
 
