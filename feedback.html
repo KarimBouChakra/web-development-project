@@ -1,13 +1,14 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LABESNI | Feedback</title>
   <link rel="stylesheet" href="style.css">
-  <script src="products.js" defer></script>
   <script src="feedback.js" defer></script>
 </head>
+
 <body>
   <header>
     <a href="index.html" class="logo">LABESNI</a>
@@ -27,8 +28,9 @@
     <div class="form">
       <label for="name">Your name</label>
       <input id="name" type="text" placeholder="Your name" class="input-field">
-      <label for="product">Product</label>
-      <input id="product" type="text" placeholder="Product name" class="input-field">
+      <select id="product">
+        <option value="">Select a product</option>
+      </select>
       <label for="feedback">Feedback</label>
       <textarea id="feedback" rows="4" class="input-field"></textarea>
       <button class="btn" id="send-btn" type="button">Send</button>
@@ -38,4 +40,5 @@
     <p>&copy; 2026 LABESNI. Wear what feels like you.</p>
   </footer>
 </body>
+
 </html>

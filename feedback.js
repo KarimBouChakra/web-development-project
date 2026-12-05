@@ -6,25 +6,47 @@ let note = document.getElementById("note");
 
 
 const dummyFeedbacks = [
-    { 
-        name: "Sara", 
-        product: "Classic Leather Jacket", 
-        feedback: "Great quality, fits perfectly!", 
-        date: "2026-11-20T10:00:00" 
+    {
+        name: "Sara",
+        product: "Classic Leather Jacket",
+        category: "men",
+        feedback: "Great quality, fits perfectly!",
+        date: "2026-11-20T10:00:00"
     },
-    { 
-        name: "Omar", 
-        product: "Slim Fit Jeans", 
-        feedback: "Comfortable and the delivery was fast.", 
-        date: "2026-11-25T14:30:00" 
+    {
+        name: "Omar",
+        product: "Slim Fit Jeans",
+        category: "men",
+        feedback: "Comfortable and the delivery was fast.",
+        date: "2026-11-25T14:30:00"
     },
-    { 
-        name: "Lina", 
-        product: "Cotton Shirt", 
-        feedback: "Nice fabric, I'll order again.", 
-        date: "2026-12-01T09:15:00" 
+    {
+        name: "Lina",
+        product: "Cotton Shirt",
+        category: "women",
+        feedback: "Nice fabric, I'll order again.",
+        date: "2026-12-01T09:15:00"
     }
 ];
+
+fetch("products.json")
+    .then(response => response.json())
+    .then(products => {
+
+        let productSelect = document.getElementById("product");
+        if (productSelect) {
+
+            products.forEach(item => {
+                let option = document.createElement("option");
+
+                option.value = item.id
+                option.textContent = item.name + " (" + item.category + ")"
+                option.dataset.category = item.category
+
+               productSelect.appendChild(option);
+            });
+        }
+    });
 
 function sendFeedback() {
     if (Cname.value === "" || product.value === "" || feedback.value === "") {
@@ -32,13 +54,17 @@ function sendFeedback() {
         return;
     }
 
+    let selectedProduct = product.options[product.selectedIndex]
+
     let feedbackData = {
         name: Cname.value,
-        product: product.value,
+        product: selectedProduct.textContent,
+        productId: product.value,
+        category: selectedProduct.dataset.category,
         feedback: feedback.value,
         date: new Date().toISOString()
     };
-    
+
     addFeedback(feedbackData);
 
     Cname.value = "";
@@ -67,10 +93,21 @@ function displayFeedbacks() {
     let feedbackContainer = document.querySelector(".feedback-container");
     let feedbackList = JSON.parse(localStorage.getItem("feedbackList") || "[]");
 
-    feedbackContainer.innerHTML = "";
-    const allFeedbacks = [...dummyFeedbacks, ...feedbackList];
+    if (!feedbackContainer) {
+        return;
+    }
 
-    allFeedbacks.forEach(feedback => {
+    let category = feedbackContainer.dataset.category;
+    const allFeedbacks = [...dummyFeedbacks, ...feedbackList];
+    feedbackContainer.innerHTML = "";
+
+    const filteredFeedbacks = allFeedbacks.filter(item =>
+        item.category === category
+    );
+
+    const Feedbacks = filteredFeedbacks.slice(-5);
+
+    Feedbacks.forEach(feedback => {
         const card = document.createElement("div");
         card.classList.add("feedback-card");
 
