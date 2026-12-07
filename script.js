@@ -148,12 +148,15 @@ if (document.getElementById("product-img")) {
     showProduct();
 }
 
+// Discount code function
 let applyBtn = document.getElementById("apply-btn");
- applyBtn.addEventListener("click", function() {
+
+applyBtn.addEventListener("click", function() {
         let code = document.getElementById("code").value;
         let total = document.getElementById("total");
         let message = document.getElementById("code-msg");
 
+        // checks if the code is valid and calculates the discounted price
         if (code === "LABESNI10") {
             let currentTotal = Number(total.textContent);
             let discount = currentTotal * 0.10;
@@ -161,12 +164,59 @@ let applyBtn = document.getElementById("apply-btn");
             total.textContent = newTotal.toFixed(2);
             message.textContent = "10% discount applied successfully!";
             message.style.color = "green";
-        } else if (code==="") {
+
+        // Checks if code is empty
+        } else if (code === "") {
             message.textContent = "Please enter your discount code!";
             message.style.color= "red";
-        } else{
+
+        // displays that the code is invalid
+        } else {
             message.textContent = "Invalid discount code!";
             message.style.color = "red";
         }
+});
 
-    });
+// function for displaying place order messages.
+function showMessage(message, color) {
+    let cartMsg = document.getElementById("cart-msg");
+    cartMsg.textContent = message;
+    cartMsg.style.color = color;
+}
+
+// Place order function
+let checkoutBtn = document.getElementById("checkout-btn");
+
+checkoutBtn.addEventListener("click", function() {
+    let name = document.getElementById("c-name").value.trim();
+    let phone = document.getElementById("c-phone").value.trim();
+    let address = document.getElementById("c-address").value.trim();
+
+    // Checks the name field
+    if (name === "") {
+        showMessage("Please enter your full name!", "orange");
+    }
+
+    // Checks the phone field
+    else if (phone === "") {
+        showMessage("Please enter your phone number!", "orange");
+    }
+
+    // Checks the address field
+    else if (address === "") {
+        showMessage("Please enter your address!", "orange");
+    }
+
+    // Make sure that the phone number is exactly 8 digits long and contains only numbers
+    else if (!/^[0-9]{8}$/.test(phone)) {
+        showMessage("Phone number must contain exactly 8 digits!", "orange");
+    }
+
+    // All fields valid, displays the success message and clears the input fields
+    else {
+        showMessage("Your order has been placed successfully!", "green");
+        document.getElementById("c-name").value = "";
+        document.getElementById("c-phone").value = "";
+        document.getElementById("c-address").value = "";
+    }
+});
