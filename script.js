@@ -117,12 +117,133 @@ async function setupShop() {
 }
 
 setupShop();
+
+// Get the cart from localStorage
+function getCart() {
+    return JSON.parse(localStorage.getItem("cart")) || [];
+}
+
+// Save the cart in localStorage
+function saveCart(cart) {
+    localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+// Update the cart number in the navigation
+function updateCartCount() {
+    const cartCount = document.getElementById("cart-count");
+
+    if (cartCount) {
+        const cart = getCart();
+
+        const count = cart.reduce((total, item) => {
+            return total + item.quantity;
+        }, 0);
+
+        cartCount.textContent = count;
+    }
+}
+
+// Add a product to the cart
+function addToCart(product, color, size) {
+    const cart = getCart();
+
+    // Check if the same product with the same options is already in the cart
+    const existingItem = cart.find(item =>
+        item.id === product.id &&
+        item.color === color &&
+        item.size === size
+    );
+
+    if (existingItem) {
+        existingItem.quantity++;
+    } else {
+        cart.push({
+            id: product.id,
+            name: product.name,
+            price: Number(product.price),
+            image: product.image,
+            color: color,
+            size: size,
+            quantity: 1
+        });
+    }
+
+    saveCart(cart);
+    updateCartCount();
+
+    alert("Product added to cart!");
+}
+
+// Display the cart on cart.html
+function displayCart() {
+    const cartList = document.getElementById("cart-list");
+
+    if (!cartList) return;
+
+    const cart = getCart();
+    cartList.innerHTML = "";
+
+    let total = 0;
+
+    if (cart.length === 0) {
+        cartList.innerHTML = "<p>Your cart is empty.</p>";
+    }
+
+    cart.forEach((item, index) => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+
+        const cartItem = document.createElement("div");
+        cartItem.classList.add("cart-item");
+
+        cartItem.innerHTML = `
+            <img src="${item.image}" alt="${item.name}" width="100">
+
+            <div>
+                <h3>${item.name}</h3>
+                <p>Price: $${item.price.toFixed(2)}</p>
+                <p>Color: ${item.color}</p>
+                <p>Size: ${item.size}</p>
+                <p>Quantity: ${item.quantity}</p>
+                <p>Subtotal: $${itemTotal.toFixed(2)}</p>
+
+                <button class="btn remove-btn" data-index="${index}" type="button">
+                    Remove
+                </button>
+            </div>
+        `;
+
+        cartList.appendChild(cartItem);
+    });
+
+    document.getElementById("total").textContent = total.toFixed(2);
+
+    // Add a click event to each Remove button
+    const removeButtons = document.querySelectorAll(".remove-btn");
+
+    removeButtons.forEach(button => {
+        button.addEventListener("click", function() {
+            const index = Number(this.dataset.index);
+
+            cart.splice(index, 1);
+
+            saveCart(cart);
+            displayCart();
+            updateCartCount();
+        });
+    });
+}
+
+// Run cart updates on every page
+updateCartCount();
+displayCart();
+
 async function showProduct() {
 
     const response = await fetch("products.json");
     const products = await response.json();
 
-    // Get the ID from the URL
+    // Get the product ID from the URL
     const params = new URLSearchParams(window.location.search);
     const id = params.get("id");
 
@@ -139,84 +260,139 @@ async function showProduct() {
         `<img src="${product.image}" alt="${product.name}">`;
 
     document.getElementById("product-name").textContent = product.name;
-
     document.getElementById("product-price").textContent = product.price;
-
     document.getElementById("product-desc").textContent = product.description;
+
+    // Get the Color and Size dropdowns
+    const colorSelect = document.getElementById("color");
+    const sizeSelect = document.getElementById("size");
+
+    // Add the available colors
+    product.colors.forEach(color => {
+        const option = document.createElement("option");
+        option.value = color;
+        option.textContent = color;
+        colorSelect.appendChild(option);
+    });
+
+    // Add the available sizes
+    product.sizes.forEach(size => {
+        const option = document.createElement("option");
+        option.value = size;
+        option.textContent = size;
+        sizeSelect.appendChild(option);
+    });
+
+    // Add the product to the cart when the button is clicked
+    const addButton = document.getElementById("add-btn");
+
+    addButton.addEventListener("click", function() {
+
+        const selectedColor = colorSelect.value;
+        const selectedSize = sizeSelect.value;
+
+        if (selectedColor === "" || selectedSize === "") {
+            alert("Please select a color and a size!");
+            return;
+        }
+
+        addToCart(product, selectedColor, selectedSize);
+    });
 }
+
 if (document.getElementById("product-img")) {
     showProduct();
 }
 
+
+
 // Discount code function
-let applyBtn = document.getElementById("apply-btn");
+const applyBtn = document.getElementById("apply-btn");
 
-applyBtn.addEventListener("click", function() {
-        let code = document.getElementById("code").value;
-        let total = document.getElementById("total");
-        let message = document.getElementById("code-msg");
+if (applyBtn) {
+    applyBtn.addEventListener("click", function() {
 
-        // checks if the code is valid and calculates the discounted price
+        const code = document.getElementById("code").value.trim();
+        const total = document.getElementById("total");
+        const message = document.getElementById("code-msg");
+
+        // Calculate the original cart total
+        const cart = getCart();
+        const currentTotal = cart.reduce((sum, item) => {
+            return sum + item.price * item.quantity;
+        }, 0);
+
         if (code === "LABESNI10") {
-            let currentTotal = Number(total.textContent);
-            let discount = currentTotal * 0.10;
-            let newTotal = currentTotal - discount;
+            const newTotal = currentTotal * 0.90;
             total.textContent = newTotal.toFixed(2);
+
             message.textContent = "10% discount applied successfully!";
             message.style.color = "green";
 
-        // Checks if code is empty
         } else if (code === "") {
+            total.textContent = currentTotal.toFixed(2);
             message.textContent = "Please enter your discount code!";
-            message.style.color= "red";
+            message.style.color = "red";
 
-        // displays that the code is invalid
         } else {
+            total.textContent = currentTotal.toFixed(2);
             message.textContent = "Invalid discount code!";
             message.style.color = "red";
         }
-});
+    });
+}
 
-// function for displaying place order messages.
+// Function for displaying place order messages
 function showMessage(message, color) {
-    let cartMsg = document.getElementById("cart-msg");
-    cartMsg.textContent = message;
-    cartMsg.style.color = color;
+    const cartMsg = document.getElementById("cart-msg");
+
+    if (cartMsg) {
+        cartMsg.textContent = message;
+        cartMsg.style.color = color;
+    }
 }
 
 // Place order function
-let checkoutBtn = document.getElementById("checkout-btn");
+const checkoutBtn = document.getElementById("checkout-btn");
 
-checkoutBtn.addEventListener("click", function() {
-    let name = document.getElementById("c-name").value.trim();
-    let phone = document.getElementById("c-phone").value.trim();
-    let address = document.getElementById("c-address").value.trim();
+if (checkoutBtn) {
+    checkoutBtn.addEventListener("click", function() {
 
-    // Checks the name field
-    if (name === "") {
-        showMessage("Please enter your full name!", "orange");
-    }
+        const name = document.getElementById("c-name").value.trim();
+        const phone = document.getElementById("c-phone").value.trim();
+        const address = document.getElementById("c-address").value.trim();
 
-    // Checks the phone field
-    else if (phone === "") {
-        showMessage("Please enter your phone number!", "orange");
-    }
+        if (getCart().length === 0) {
+            showMessage("Your cart is empty!", "orange");
+        }
 
-    // Checks the address field
-    else if (address === "") {
-        showMessage("Please enter your address!", "orange");
-    }
+        else if (name === "") {
+            showMessage("Please enter your full name!", "orange");
+        }
 
-    // Make sure that the phone number is exactly 8 digits long and contains only numbers
-    else if (!/^[0-9]{8}$/.test(phone)) {
-        showMessage("Phone number must contain exactly 8 digits!", "orange");
-    }
+        else if (phone === "") {
+            showMessage("Please enter your phone number!", "orange");
+        }
 
-    // All fields valid, displays the success message and clears the input fields
-    else {
-        showMessage("Your order has been placed successfully!", "green");
-        document.getElementById("c-name").value = "";
-        document.getElementById("c-phone").value = "";
-        document.getElementById("c-address").value = "";
-    }
-});
+        else if (address === "") {
+            showMessage("Please enter your address!", "orange");
+        }
+
+        else if (!/^[0-9]{8}$/.test(phone)) {
+            showMessage("Phone number must contain exactly 8 digits!", "orange");
+        }
+
+        else {
+            showMessage("Your order has been placed successfully!", "green");
+
+            // Clear the cart after placing the order
+            saveCart([]);
+            displayCart();
+            updateCartCount();
+
+            document.getElementById("c-name").value = "";
+            document.getElementById("c-phone").value = "";
+            document.getElementById("c-address").value = "";
+        }
+    });
+}
