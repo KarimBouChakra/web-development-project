@@ -1,16 +1,21 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LABESNI | Product</title>
+
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
   <script src="feedback.js" defer></script>
 </head>
+
 <body>
+
   <header>
     <a href="index.html" class="logo">LABESNI</a>
+
     <nav>
       <a href="index.html">Home</a>
       <a href="men.html">Men</a>
@@ -20,24 +25,58 @@
       <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
     </nav>
   </header>
+
   <main id="details" class="detail">
+
     <div class="img" id="product-img"></div>
+
     <div class="info">
+
       <h1 id="product-name"></h1>
-      <p class="price">$<span id="product-price"></span></p>
+
+      <p class="price">
+        $<span id="product-price"></span>
+      </p>
+
       <p id="product-desc"></p>
+
       <label for="color">Color</label>
-      <select id="color"></select>
+      <select id="color">
+        <option value="">Select a color</option>
+      </select>
+
       <label for="size">Size</label>
-      <select id="size"></select>
-      <button class="btn" id="add-btn" type="button">Add to Cart</button>
+      <select id="size">
+        <option value="">Select a size</option>
+      </select>
+
+      <label for="quantity">Quantity</label>
+      <input
+        type="number"
+        id="quantity"
+        class="input-field"
+        min="1"
+        max="99"
+        value="1"
+      >
+
+      <button class="btn" id="add-btn" type="button">
+        Add to Cart
+      </button>
+
       <p id="product-msg"></p>
+
     </div>
+
     <h2>Customer Feedback</h2>
+
     <div class="feedback-container" data-product-id=""></div>
+
   </main>
+
   <footer>
     <p>&copy; 2026 LABESNI. Wear what feels like you.</p>
   </footer>
+
 </body>
 </html>
