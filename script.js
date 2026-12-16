@@ -345,6 +345,27 @@ function setupPage() {
   });
 
   // -------------------- Login and registration --------------------
+
+  let cameFromCheckout = new URLSearchParams(window.location.search).get("redirect") === "checkout";
+
+// After login / sign up: go back to checkout if the user came from there.
+function goAfterLogin() {
+  window.location.href = cameFromCheckout ? "checkout.html" : "account.html";
+}
+
+// Show a clear message on the login page when the user was sent from checkout.
+if (cameFromCheckout && document.getElementById("loginForm") && !getCurrentUser()) {
+  document.getElementById("loginTitle").innerHTML = "Almost there<span>.</span>";
+  document.getElementById("loginIntro").textContent = "Log in or create an account to proceed with your purchase.";
+}
+
+// Refill the checkout form with the details the user typed before logging in.
+let savedCheckoutInfo = readStorage("labesniCheckoutInfo", null);
+if (savedCheckoutInfo && document.getElementById("checkoutForm")) {
+  document.getElementById("customerName").value = savedCheckoutInfo.name;
+  document.getElementById("customerPhone").value = savedCheckoutInfo.phone;
+  document.getElementById("customerAddress").value = savedCheckoutInfo.address;
+}
   let loginForm = document.getElementById("loginForm");
   if (loginForm) loginForm.addEventListener("submit", function (event) {
     event.preventDefault();
@@ -354,7 +375,7 @@ function setupPage() {
     let user = users.find(function (record) { return record.email === email && record.password === password; });
     if (!user) { document.getElementById("loginMsg").textContent = "Email or password is incorrect."; return; }
     localStorage.setItem("labesniCurrentUser", JSON.stringify({ name: user.name, email: user.email }));
-    window.location.href = "account.html";
+    goAfterLogin();
   });
 
   let registerForm = document.getElementById("registerForm");
@@ -368,7 +389,7 @@ function setupPage() {
     users.push({ name: name, email: email, password: password });
     localStorage.setItem("labesniUsers", JSON.stringify(users));
     localStorage.setItem("labesniCurrentUser", JSON.stringify({ name: name, email: email }));
-    window.location.href = "account.html";
+    goAfterLogin();
   });
 
   let showLogin = document.getElementById("showLogin");
@@ -388,12 +409,19 @@ function setupPage() {
     event.preventDefault();
     let user = getCurrentUser();
     let checkoutMsg = document.getElementById("checkoutMsg");
-    if (!user) { checkoutMsg.textContent = "Please log in or create an account before placing an order."; return; }
     if (!cart.length) { checkoutMsg.textContent = "Your bag is empty."; return; }
     let name = document.getElementById("customerName").value.trim();
     let phone = document.getElementById("customerPhone").value.trim();
     let address = document.getElementById("customerAddress").value.trim();
     if (!/^\d{8}$/.test(phone)) { checkoutMsg.textContent = "Phone number must contain exactly 8 digits."; return; }
+
+    if (!user) {
+  // Save what the customer typed so it is still there when they come back.
+  localStorage.setItem("labesniCheckoutInfo", JSON.stringify({ name: name, phone: phone, address: address }));
+  checkoutMsg.textContent = "Please log in or create an account to complete your purchase. Redirecting...";
+  setTimeout(function () { window.location.href = "login.html?redirect=checkout"; }, 1200);
+  return;
+}
 
     // Validate every cart line before changing any stock.
     for (let i = 0; i < cart.length; i++) {
@@ -429,6 +457,7 @@ function setupPage() {
     let orders = getOrders(); orders.push(order); saveOrders(orders);
     cart = []; saveCart(); discountApplied = false;
     checkoutForm.reset();
+    localStorage.removeItem("labesniCheckoutInfo");
     window.location.href = "account.html?ordered=1";
   });
 
