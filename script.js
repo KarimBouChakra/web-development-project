@@ -1145,6 +1145,7 @@ function setupPage() {
       feedbackList.push({
         name: document.getElementById("feedbackName").value.trim(),
         email: document.getElementById("feedbackEmail").value.trim(),
+        email: document.getElementById("feedbackEmail").value.trim(), subject: document.getElementById("feedbackSubject").value,
         message: document.getElementById("feedbackText").value.trim(),
         date: new Date().toLocaleDateString()
       });

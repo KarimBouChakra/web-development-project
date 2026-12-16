@@ -1192,3 +1192,244 @@ select {
     .couponCode { flex: 1; justify-content: center; font-size: 18px; padding: 0 12px; }
     .couponBox .lightBtn { min-width: 120px; margin-top: 0; }
 }
+/* ============================================================
+   Home page: benefits bar + shop by category tiles
+   ============================================================ */
+
+/* ---------- Benefits bar ---------- */
+.benefitsBar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--line);
+    padding: 0 7%;
+}
+.benefit {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 28px 20px;
+    border-right: 1px solid var(--line);
+}
+.benefit:last-child { border-right: none; }
+.benefit svg {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.4;
+    stroke-linejoin: round;
+}
+.benefit strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+.benefit span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* ---------- Shop by category ---------- */
+.sectionHead h2 em { font-family: Georgia, serif; font-weight: 500; }
+.categoryGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+.categoryTile {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    height: 560px;
+    padding: 40px;
+    overflow: hidden;
+    color: #fff;
+    text-decoration: none;
+}
+/* The photo sits in its own layer so it can zoom on hover */
+.categoryTile::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center 30%;
+    transition: transform .6s ease;
+}
+.menTile::before   { background-image: url("images/men-tile.jpg"); }
+.womenTile::before { background-image: url("images/women-tile.jpg"); }
+/* Dark fade at the bottom so the text is readable */
+.categoryTile::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,.6) 0%, rgba(0,0,0,0) 50%);
+}
+.categoryTile:hover::before { transform: scale(1.05); }
+
+.tileText { position: relative; z-index: 1; }
+.tileText .eyebrow { color: rgba(255,255,255,.8); margin-bottom: 8px; }
+.tileText h3 {
+    font-size: 52px;
+    font-weight: 500;
+    line-height: 1;
+    margin: 0 0 16px;
+}
+.tileText h3 span { color: #e0a183; }
+.tileLink {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    border-bottom: 1px solid #fff;
+    padding-bottom: 4px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .benefitsBar { grid-template-columns: 1fr 1fr; padding: 0 4%; }
+    .benefit:nth-child(2) { border-right: none; }
+    .benefit:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .categoryTile { height: 440px; padding: 28px; }
+}
+
+/* Phone */
+@media (max-width: 650px) {
+    .benefit { padding: 18px 10px; gap: 10px; }
+    .benefit svg { width: 22px; height: 22px; }
+    .benefit strong { font-size: 12px; }
+    .benefit span { font-size: 11px; }
+    .categoryGrid { grid-template-columns: 1fr; gap: 16px; }
+    .categoryTile { height: 380px; }
+    .tileText h3 { font-size: 40px; }
+}
+/* ============================================================
+   Contact page: compact header, info + form, FAQ
+   ============================================================ */
+.compactBanner { padding: 50px 9% 45px; text-align: center; }
+
+.contactLayout {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 60px;
+    max-width: 1100px;
+    margin: 70px auto 90px;
+    padding: 0 7%;
+    box-sizing: content-box;
+}
+
+/* ---------- Contact details ---------- */
+.contactInfo {
+    display: flex;
+    flex-direction: column;
+    padding-top: 40px;
+}
+.infoIntro {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0 0 26px;
+}
+.infoItem {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line);
+}
+.infoItem svg {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.4;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+.infoItem strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+.infoItem span { font-size: 13px; color: var(--muted); }
+
+/* ---------- Form (inside the two columns) ---------- */
+.contactLayout .formPanel {
+    max-width: none;
+    margin: 0;
+    padding: 40px;
+}
+.formTitle {
+    font-size: 24px;
+    font-weight: 500;
+    margin: 0 0 6px;
+}
+.formPanel select {
+    width: 100%;
+    border: 1px solid var(--line);
+    padding: 13px;
+    background: #fff;
+    outline: none;
+}
+.formPanel select:focus { border-color: var(--ink); }
+.contactLayout .formPanel .darkBtn { margin-top: 22px; }
+
+/* ---------- FAQ ---------- */
+.faqSection {
+    background: var(--paper);
+    padding: 80px 7%;
+    text-align: center;
+}
+.faqSection h2 {
+    font-size: 38px;
+    font-weight: 500;
+    margin: 0 0 40px;
+}
+.faqSection h2 em { font-family: Georgia, serif; font-weight: 500; }
+.faqSection details {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+}
+.faqSection details:first-of-type { border-top: 1px solid var(--line); }
+.faqSection summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 0;
+    font-size: 15px;
+    font-weight: 500;
+}
+.faqSection summary::-webkit-details-marker { display: none; }
+.faqSection summary::after {
+    content: "+";
+    font-size: 22px;
+    font-weight: 300;
+    transition: transform .25s;
+}
+.faqSection details[open] summary::after { transform: rotate(45deg); }
+.faqSection details p {
+    margin: 0 0 22px;
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+/* Tablet and phone */
+@media (max-width: 900px) {
+    .contactInfo { padding-top: 0; }
+    .contactLayout { grid-template-columns: 1fr; gap: 30px; margin: 40px auto 60px; padding: 0 6%; }
+}
+@media (max-width: 650px) {
+    .compactBanner { padding: 36px 6% 32px; }
+    .contactLayout .formPanel { padding: 26px 20px; }
+    .infoItem { padding: 18px 0; }
+    .faqSection { padding: 56px 6%; }
+    .faqSection h2 { font-size: 28px; }
+    .faqSection summary { font-size: 14px; }
+}
