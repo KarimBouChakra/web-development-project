@@ -993,3 +993,178 @@ select {
         flex-direction:column
     }
 }
+/* ============================================================
+   Full-width photo banner (Men / Women pages)
+   ============================================================ */
+.pageBanner.photoBanner {
+    position: relative;
+    display: flex;
+    align-items: center;                 /* text sits in the sky, left side */
+    height: clamp(420px, 72vh, 720px);   /* never too short, never too tall */
+    padding: 0 9%;
+    background-color: var(--ink);        /* shown while the photo loads */
+    background-size: cover;
+    background-position: center 45%;     /* keeps the model's head and outfit in view */
+    color: #fff;
+    overflow: hidden;
+}
+
+.menBanner   { background-image: url("images/men-banner.jpg"); }
+.womenBanner { background-image: url("images/women-banner.jpg"); }
+
+/* Soft dark shade on the left so the white text is always readable */
+.photoBanner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(0,0,0,.55) 0%, rgba(0,0,0,.25) 35%, rgba(0,0,0,0) 60%);
+}
+
+.photoBanner .bannerText {
+    position: relative;                  /* sits above the shade */
+    max-width: 420px;
+    animation: bannerFade .9s ease-out both;
+}
+
+.photoBanner .eyebrow { color: rgba(255,255,255,.8); }
+.photoBanner h1 { color: #fff; margin-bottom: 10px; }
+.photoBanner h1 span { color: #e0a183; }  /* lighter accent so the dot shows on a dark photo */
+.photoBanner .bannerText > p:not(.eyebrow) {
+    color: rgba(255,255,255,.9);
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0 0 28px;
+}
+
+/* Outline button that fills in on hover */
+.bannerBtn {
+    display: inline-block;
+    padding: 14px 30px;
+    border: 1px solid #fff;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: background .25s, color .25s;
+}
+.bannerBtn:hover { background: #fff; color: var(--ink); }
+
+/* "Shop now" scrolls to the products without hiding them under the sticky header */
+#menCount, #womenCount { scroll-margin-top: 110px; }
+
+@keyframes bannerFade {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .pageBanner.photoBanner { height: 460px; padding: 0 6%; background-position: 55% 70%; }
+}
+
+/* Phone: text moves to the bottom, shade comes from below */
+@media (max-width: 650px) {
+    .pageBanner.photoBanner {
+        height: 520px;
+        align-items: flex-end;
+        padding: 0 6% 36px;
+        background-position: 50% 60%;
+    }
+    .photoBanner::before {
+        background: linear-gradient(to top, rgba(0,0,0,.7) 0%, rgba(0,0,0,.3) 40%, rgba(0,0,0,0) 65%);
+    }
+    .photoBanner .bannerText > p:not(.eyebrow) { font-size: 14px; margin-bottom: 20px; }
+}
+/* ============================================================
+   About page: photo banner, values row, closing call to action
+   ============================================================ */
+.aboutBanner { background-image: url("images/about-banner.jpg"); background-position: center 40%; }
+.photoBanner h1 em { color: #fff; }
+
+/* ---------- What we stand for ---------- */
+.valuesSection {
+    background: var(--paper);
+    text-align: center;
+}
+.valuesSection h2, .ctaStrip h2 {
+    font-size: 42px;
+    line-height: 1.15;
+    font-weight: 500;
+    margin: 0 0 50px;
+}
+.valuesSection h2 em, .ctaStrip h2 em {
+    font-family: Georgia, serif;
+    font-weight: 500;
+}
+.valuesGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.valueCard {
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 40px 30px;
+    text-align: left;
+    transition: transform .25s, box-shadow .25s;
+}
+.valueCard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0,0,0,.06);
+}
+.valueNum {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 34px;
+    color: var(--accent);
+    margin-bottom: 18px;
+}
+.valueCard h3 {
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0 0 10px;
+}
+.valueCard p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* ---------- Closing call to action ---------- */
+.ctaStrip {
+    background: var(--ink);
+    color: #fff;
+    text-align: center;
+    padding: 80px 7%;
+    border-bottom: 1px solid rgba(255,255,255,.12);   /* separates it from the dark footer */
+}
+.ctaStrip .eyebrow { color: rgba(255,255,255,.7); }
+.ctaStrip h2 { margin-bottom: 32px; }
+.ctaButtons {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.ctaButtons a { min-width: 170px; text-decoration: none; }
+.ctaButtons .lightBtn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ctaButtons .bannerBtn { padding: 0 24px; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; font-size: 10px; letter-spacing: 1.2px; }
+
+/* Tablet */
+@media (max-width: 900px) {
+    .aboutBanner { background-position: 70% 40%; }
+    .valuesGrid { grid-template-columns: 1fr; max-width: 520px; gap: 18px; }
+    .valuesSection h2, .ctaStrip h2 { font-size: 32px; margin-bottom: 32px; }
+}
+
+/* Phone */
+@media (max-width: 650px) {
+    .aboutBanner { background-position: 72% 60%; }
+    .valueCard { padding: 30px 24px; }
+    .valuesSection h2, .ctaStrip h2 { font-size: 28px; }
+    .ctaStrip { padding: 60px 6%; }
+    .ctaButtons a { flex: 1 1 100%; }
+}
