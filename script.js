@@ -119,9 +119,42 @@ function sortProducts(category, sortValue) {
 function renderCatalogues() {
   let menSort = document.getElementById("menSort");
   let womenSort = document.getElementById("womenSort");
-  if (menSort) renderProductList(sortProducts("Men", menSort.value), "menList", "menCount");
-  if (womenSort) renderProductList(sortProducts("Women", womenSort.value), "womenList", "womenCount");
-  renderProductList(products.slice(0, 4), "featuredList");
+
+  if (menSort) {
+    renderProductList(
+      sortProducts("Men", menSort.value),
+      "menList",
+      "menCount"
+    );
+  }
+
+  if (womenSort) {
+    renderProductList(
+      sortProducts("Women", womenSort.value),
+      "womenList",
+      "womenCount"
+    );
+  }
+
+  // Get two products from the men's collection.
+  let featuredMen = products
+    .filter(function (product) {
+      return product.category === "Men";
+    })
+    .slice(0, 2);
+
+  // Get two products from the women's collection.
+  let featuredWomen = products
+    .filter(function (product) {
+      return product.category === "Women";
+    })
+    .slice(0, 2);
+
+  // Combine both collections.
+  let featuredProducts = [...featuredMen, ...featuredWomen];
+
+  renderProductList(featuredProducts, "featuredList");
+  renderProductList(products, "allProductsList", "allProductsCount");
 }
 
 // Remember which product was selected, then open its details page.
