@@ -458,6 +458,7 @@ if (savedCheckoutInfo && document.getElementById("checkoutForm")) {
     cart = []; saveCart(); discountApplied = false;
     checkoutForm.reset();
     localStorage.removeItem("labesniCheckoutInfo");
+    localStorage.removeItem("labesniSavedCode");
     window.location.href = "account.html?ordered=1";
   });
 
@@ -469,6 +470,24 @@ if (savedCheckoutInfo && document.getElementById("checkoutForm")) {
     else { discountApplied = false; msg.textContent = "That discount code is not valid."; }
     renderSummary("checkoutSummary", true);
   });
+    // -------------------- Promo banner: copy discount code --------------------
+  let copyCodeBtn = document.getElementById("copyCodeBtn");
+  if (copyCodeBtn) copyCodeBtn.addEventListener("click", function () {
+    let code = "LABESNI10";
+    if (navigator.clipboard) navigator.clipboard.writeText(code).catch(function () {});
+    localStorage.setItem("labesniSavedCode", code);
+    copyCodeBtn.textContent = "CODE COPIED ✓";
+    showMessage("LABESNI10 copied. It will be applied at checkout.");
+    setTimeout(function () { copyCodeBtn.textContent = "COPY CODE"; }, 2500);
+  });
+
+  // At checkout, fill in and apply a code the user copied from the home page.
+  let savedCode = localStorage.getItem("labesniSavedCode");
+  if (savedCode && document.getElementById("discountCode")) {
+    document.getElementById("discountCode").value = savedCode;
+    discountApplied = true;
+    document.getElementById("discountMsg").textContent = "10% discount applied.";
+  }
 
   // -------------------- Contact form and feedback --------------------
   let feedbackForm = document.getElementById("feedbackForm");
