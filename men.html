@@ -1,74 +1,38 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>LABESNI | Men</title>
-
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
-    <script src="feedback.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LABESNI — everyday pieces, thoughtfully selected.">
+  <title>Men | LABESNI</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-    <header>
-        <a href="index.html" class="logo">LABESNI</a>
-
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="men.html" class="active" aria-current="page">Men</a>
-            <a href="women.html">Women</a>
-            <a href="about.html">About</a>
-            <a href="feedback.html">Feedback</a>
-            <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
-        </nav>
-    </header>
-
-    <main class="section collection-page">
-
-        <div class="collection-heading">
-            <p class="eyebrow">THE LABESNI COLLECTION</p>
-            <h1>Men Collection</h1>
-            <p>Modern, comfortable and timeless pieces for every occasion.</p>
-        </div>
-
-        <div class="filters">
-
-            <input
-                id="search"
-                type="text"
-                placeholder="Search products..."
-                class="input-field"
-            >
-
-            <select id="price-filter" class="input-field">
-                <option value="all">All prices</option>
-                <option value="low">Under $40</option>
-                <option value="high">$40 and up</option>
-            </select>
-
-        </div>
-
-        <div class="cards" id="men-list"></div>
-
-        <section class="collection-feedback">
-
-            <div class="section-heading">
-                <p class="eyebrow">CUSTOMER EXPERIENCES</p>
-                <h2>What Customers Say</h2>
-            </div>
-
-            <div class="feedback-container" data-category="men"></div>
-
-        </section>
-
-    </main>
-
-    <footer>
-        <p>&copy; 2026 LABESNI. Wear what feels like you.</p>
-    </footer>
-
+  <div class="topLine">COMPLIMENTARY DELIVERY ON ORDERS OVER $60</div>
+  <header class="siteHeader">
+    <a class="logo" href="index.html">LABESNI<span>.</span></a>
+    <button class="menuBtn" id="menuBtn" aria-label="Open navigation">☰</button>
+    <nav class="mainNav" id="mainNav">
+      <a href="index.html">Home</a><a href="men.html">Men</a><a href="women.html">Women</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+    </nav>
+    <div class="headerActions"><a href="login.html" id="accountLink">Login</a><a href="cart.html" class="cartLink">Bag <span id="cartCount">0</span></a></div>
+  </header>
+  <main>
+    <section class="page active" id="menPage">
+      <div class="pageBanner"><p class="eyebrow">THE COLLECTION</p><h1>Men<span>.</span></h1><p>Everyday pieces, made easy.</p></div>
+      <section class="contentSection">
+        <div class="catalogTools"><p id="menCount">Our selection</p><select id="menSort" aria-label="Sort men's products"><option value="default">Sort: Featured</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option></select></div>
+        <div class="productGrid" id="menList"></div>
+      </section>
+    </section>
+  </main>
+  <footer class="siteFooter">
+    <div><a class="logo footerLogo" href="index.html">LABESNI<span>.</span></a><p>Everyday pieces. Your own way.</p></div>
+    <div><p class="eyebrow">EXPLORE</p><a href="men.html">Men</a><a href="women.html">Women</a><a href="about.html">About us</a></div>
+    <div><p class="eyebrow">HELP</p><a href="contact.html">Contact us</a><a href="account.html">My account</a><a href="cart.html">Shopping bag</a></div>
+    <p class="copyright">© 2026 LABESNI. STUDENT FRONTEND PROJECT.</p>
+  </footer>
+  <div id="siteMsg" class="siteMsg" role="status"></div>
+  <script src="script.js"></script>
 </body>
 </html>

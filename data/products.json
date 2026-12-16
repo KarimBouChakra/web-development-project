@@ -1,0 +1,326 @@
+[
+  {
+    "id": 101,
+    "name": "Essential Cotton Tee",
+    "category": "Men",
+    "price": 18,
+    "oldPrice": 24,
+    "badge": "BESTSELLER",
+    "description": "A clean everyday T-shirt made for comfort, easy layering and a relaxed fit.",
+    "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85",
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#222222"
+      },
+      {
+        "name": "White",
+        "hex": "#f3f0e9"
+      },
+      {
+        "name": "Olive",
+        "hex": "#77785b"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock": {
+      "Black": {
+        "S": 5,
+        "M": 8,
+        "L": 3,
+        "XL": 2
+      },
+      "White": {
+        "S": 4,
+        "M": 0,
+        "L": 6,
+        "XL": 2
+      },
+      "Olive": {
+        "S": 3,
+        "M": 5,
+        "L": 2,
+        "XL": 1
+      }
+    }
+  },
+  {
+    "id": 102,
+    "name": "Relaxed Fit Hoodie",
+    "category": "Men",
+    "price": 42,
+    "oldPrice": 52,
+    "badge": "NEW",
+    "description": "A soft mid-weight hoodie with a relaxed silhouette and a simple finish.",
+    "image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85",
+    "colors": [
+      {
+        "name": "Charcoal",
+        "hex": "#454545"
+      },
+      {
+        "name": "Cream",
+        "hex": "#e7dfd0"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock": {
+      "Charcoal": {
+        "S": 3,
+        "M": 4,
+        "L": 2,
+        "XL": 1
+      },
+      "Cream": {
+        "S": 5,
+        "M": 3,
+        "L": 2,
+        "XL": 0
+      }
+    }
+  },
+  {
+    "id": 103,
+    "name": "Classic Overshirt",
+    "category": "Men",
+    "price": 39,
+    "oldPrice": null,
+    "badge": "",
+    "description": "An easy layering piece with a structured collar and practical front pockets.",
+    "image": "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=900&q=85",
+    "colors": [
+      {
+        "name": "Sand",
+        "hex": "#b9a58a"
+      },
+      {
+        "name": "Black",
+        "hex": "#222222"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "stock": {
+      "Sand": {
+        "S": 2,
+        "M": 4,
+        "L": 4,
+        "XL": 1
+      },
+      "Black": {
+        "S": 3,
+        "M": 3,
+        "L": 2,
+        "XL": 2
+      }
+    }
+  },
+  {
+    "id": 104,
+    "name": "Everyday Straight Jeans",
+    "category": "Men",
+    "price": 46,
+    "oldPrice": 58,
+    "badge": "SALE",
+    "description": "Straight-leg denim designed for daily wear with a comfortable, timeless cut.",
+    "image": "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=85",
+    "colors": [
+      {
+        "name": "Blue",
+        "hex": "#536b85"
+      },
+      {
+        "name": "Black",
+        "hex": "#242424"
+      }
+    ],
+    "sizes": [
+      "28",
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "stock": {
+      "Blue": {
+        "28": 2,
+        "30": 5,
+        "32": 3,
+        "34": 2,
+        "36": 1
+      },
+      "Black": {
+        "28": 1,
+        "30": 3,
+        "32": 4,
+        "34": 2,
+        "36": 0
+      }
+    }
+  },
+  {
+    "id": 201,
+    "name": "Soft Knit Cardigan",
+    "category": "Women",
+    "price": 36,
+    "oldPrice": 44,
+    "badge": "NEW",
+    "description": "A versatile knit cardigan with a soft feel and an effortless everyday shape.",
+    "image": "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=85",
+    "colors": [
+      {
+        "name": "Ivory",
+        "hex": "#e8dfd0"
+      },
+      {
+        "name": "Grey",
+        "hex": "#aaa9a5"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "stock": {
+      "Ivory": {
+        "XS": 2,
+        "S": 5,
+        "M": 3,
+        "L": 1
+      },
+      "Grey": {
+        "XS": 3,
+        "S": 2,
+        "M": 4,
+        "L": 2
+      }
+    }
+  },
+  {
+    "id": 202,
+    "name": "Minimal Linen Shirt",
+    "category": "Women",
+    "price": 32,
+    "oldPrice": null,
+    "badge": "",
+    "description": "A lightweight linen-blend shirt that works tucked in or worn loose.",
+    "image": "https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=900&q=85",
+    "colors": [
+      {
+        "name": "White",
+        "hex": "#f4f1e9"
+      },
+      {
+        "name": "Blue",
+        "hex": "#8fa8bc"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "stock": {
+      "White": {
+        "XS": 4,
+        "S": 3,
+        "M": 2,
+        "L": 1
+      },
+      "Blue": {
+        "XS": 2,
+        "S": 4,
+        "M": 3,
+        "L": 2
+      }
+    }
+  },
+  {
+    "id": 203,
+    "name": "Wide Leg Trousers",
+    "category": "Women",
+    "price": 40,
+    "oldPrice": 49,
+    "badge": "POPULAR",
+    "description": "Tailored wide-leg trousers with a flattering drape and comfortable waist.",
+    "image": "https://images.unsplash.com/photo-1506629905607-d9a6b5b7b5b2?auto=format&fit=crop&w=900&q=85",
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#222222"
+      },
+      {
+        "name": "Stone",
+        "hex": "#b7aa98"
+      }
+    ],
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "stock": {
+      "Black": {
+        "XS": 2,
+        "S": 4,
+        "M": 3,
+        "L": 1
+      },
+      "Stone": {
+        "XS": 3,
+        "S": 2,
+        "M": 2,
+        "L": 2
+      }
+    }
+  },
+  {
+    "id": 204,
+    "name": "Everyday Shoulder Bag",
+    "category": "Women",
+    "price": 29,
+    "oldPrice": 35,
+    "badge": "",
+    "description": "A simple everyday shoulder bag with a clean shape and room for essentials.",
+    "image": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=85",
+    "colors": [
+      {
+        "name": "Brown",
+        "hex": "#79553e"
+      },
+      {
+        "name": "Black",
+        "hex": "#222222"
+      }
+    ],
+    "sizes": [
+      "One Size"
+    ],
+    "stock": {
+      "Brown": {
+        "One Size": 4
+      },
+      "Black": {
+        "One Size": 2
+      }
+    }
+  }
+]

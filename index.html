@@ -1,162 +1,63 @@
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LABESNI | Home</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LABESNI — everyday pieces, thoughtfully selected.">
+  <title>LABESNI | Everyday, Elevated</title>
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
 </head>
 <body>
-
-  <div class="announcement">
-    DISCOVER YOUR STYLE · DISCOVER LABESNI
-  </div>
-
-  <header>
-    <a href="index.html" class="logo">LABESNI</a>
-    <nav>
-      <a href="index.html" class="active" aria-current="page">Home</a>
-      <a href="men.html">Men</a>
-      <a href="women.html">Women</a>
-      <a href="about.html">About</a>
-      <a href="feedback.html">Feedback</a>
-      <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+  <div class="topLine">COMPLIMENTARY DELIVERY ON ORDERS OVER $60</div>
+  <header class="siteHeader">
+    <a class="logo" href="index.html">LABESNI<span>.</span></a>
+    <button class="menuBtn" id="menuBtn" aria-label="Open navigation">☰</button>
+    <nav class="mainNav" id="mainNav">
+      <a href="index.html">Home</a><a href="men.html">Men</a><a href="women.html">Women</a><a href="about.html">About</a><a href="contact.html">Contact</a>
     </nav>
+    <div class="headerActions"><a href="login.html" id="accountLink">Login</a><a href="cart.html" class="cartLink">Bag <span id="cartCount">0</span></a></div>
   </header>
-
   <main>
-
-    <section class="home-hero">
-      <div class="hero-content">
-        <p class="eyebrow">THE LABESNI COLLECTION</p>
-        <h1>Timeless style.<br>Made for you.</h1>
-        <p class="hero-description">
-          Discover clothing that combines comfort, simplicity,
-          and confidence. Find pieces that reflect who you are.
-        </p>
-        <div class="shopbtn">
-          <a href="men.html" class="btn">Shop Men</a>
-          <a href="women.html" class="btn hero-light-btn">Shop Women</a>
-        </div>
-      </div>
-
-      <div class="hero-image">
-        <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85"
-             alt="Modern fashion collection">
-      </div>
-    </section>
-
-    <section class="home-categories">
-      <div class="section-heading">
-        <p class="eyebrow">EXPLORE LABESNI</p>
-        <h2>Find Your Style</h2>
-        <p>Collections designed for everyday living.</p>
-      </div>
-
-      <div class="category-grid">
-        <a href="men.html" class="category-card">
-          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=85"
-               alt="Men's fashion">
-          <div class="category-overlay">
-            <h3>Men's Collection</h3>
-            <span>EXPLORE COLLECTION →</span>
+    <section class="page active" id="homePage">
+      <section class="hero">
+        <div class="heroText">
+          <p class="eyebrow">THE EVERYDAY COLLECTION</p>
+          <h1>Wear what<br><em>feels like you.</em></h1>
+          <p>Thoughtful essentials. Easy silhouettes. Pieces you'll reach for again and again.</p>
+          <div class="heroButtons">
+            <a class="darkBtn" href="#men" data-page="men">SHOP MEN</a>
+            <a class="lineBtn" href="#women" data-page="women">SHOP WOMEN</a>
           </div>
-        </a>
-
-        <a href="women.html" class="category-card">
-          <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=700&q=85"
-               alt="Women's fashion">
-          <div class="category-overlay">
-            <h3>Women's Collection</h3>
-            <span>EXPLORE COLLECTION →</span>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <section class="home-arrivals">
-      <div class="section-heading">
-        <p class="eyebrow">THE LATEST EDIT</p>
-        <h2>New Arrivals</h2>
-        <p>Find your next everyday favorite.</p>
-      </div>
-
-      <div class="cards" id="home-list"></div>
-
-      <a href="men.html" class="outline-btn">Explore Our Collections</a>
-    </section>
-
-    <section class="brand-story">
-      <div class="brand-story-image">
-        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85"
-             alt="Fashion shopping">
-      </div>
-
-      <div class="brand-story-content">
-        <p class="eyebrow">MORE THAN JUST CLOTHING</p>
-        <h2>Wear what feels like you.</h2>
-        <p>
-          At LABESNI, we believe style should feel natural.
-          Our goal is to bring you simple, versatile clothing
-          that helps you express yourself with confidence.
-        </p>
-        <a href="about.html" class="btn">Discover Our Story</a>
-      </div>
-    </section>
-
-    <section class="benefits-section">
-      <div class="section-heading">
-        <p class="eyebrow">THE LABESNI DIFFERENCE</p>
-        <h2>Why Choose LABESNI?</h2>
-      </div>
-
-      <div class="benefits-grid">
-        <div class="benefit">
-          <span class="benefit-icon">✧</span>
-          <h3>Quality First</h3>
-          <p>Clothing selected with comfort and quality in mind.</p>
         </div>
+        <div class="heroImage"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1500&q=90" alt="Fashion collection"></div>
+        <div class="heroNote">LESS, BUT BETTER — EST. 2026</div>
+      </section>
 
-        <div class="benefit">
-          <span class="benefit-icon">◇</span>
-          <h3>Timeless Style</h3>
-          <p>Simple designs that never go out of style.</p>
-        </div>
+      <section class="introSection">
+        <p class="eyebrow">A LITTLE ABOUT US</p>
+        <h2>Good clothes.<br><em>No complicated rules.</em></h2>
+        <p>We believe getting dressed should feel simple. LABESNI brings together wearable styles, considered details and everyday comfort.</p>
+        <a href="#about" data-page="about" class="textLink">GET TO KNOW US ↗</a>
+      </section>
 
-        <div class="benefit">
-          <span class="benefit-icon">♡</span>
-          <h3>Made for You</h3>
-          <p>Styles that let you express your personality.</p>
-        </div>
-      </div>
+      <section class="contentSection">
+        <div class="sectionHead"><div><p class="eyebrow">CURATED FOR YOU</p><h2>Featured pieces</h2></div><a href="#men" data-page="men" class="textLink">VIEW ALL ↗</a></div>
+        <div class="productGrid" id="featuredList"></div>
+      </section>
+
+      <section class="promoBanner">
+        <div><p class="eyebrow">A LITTLE SOMETHING FOR YOU</p><h2>Take 10% off<br>your first order.</h2><p>Use code <strong>LABESNI10</strong> at checkout.</p></div>
+        <a href="#men" data-page="men" class="lightBtn">DISCOVER THE COLLECTION</a>
+      </section>
     </section>
-
-    <section class="home-cta">
-      <p class="eyebrow">YOUR STYLE STARTS HERE</p>
-      <h2>Make Every Outfit Count.</h2>
-      <p>Find your next favorite piece in our collections.</p>
-      <a href="men.html" class="btn">Shop Now</a>
-    </section>
-
   </main>
-
-  <footer class="site-footer">
-    <div class="footer-brand">
-      <a href="index.html" class="logo">LABESNI</a>
-      <p>Wear what feels like you.</p>
-    </div>
-    <div class="footer-links">
-      <a href="index.html">Home</a>
-      <a href="men.html">Men</a>
-      <a href="women.html">Women</a>
-      <a href="about.html">About</a>
-      <a href="feedback.html">Feedback</a>
-      <a href="cart.html">Cart</a>
-    </div>
-    <p class="copyright">&copy; 2026 LABESNI. All rights reserved.</p>
+  <footer class="siteFooter">
+    <div><a class="logo footerLogo" href="index.html">LABESNI<span>.</span></a><p>Everyday pieces. Your own way.</p></div>
+    <div><p class="eyebrow">EXPLORE</p><a href="men.html">Men</a><a href="women.html">Women</a><a href="about.html">About us</a></div>
+    <div><p class="eyebrow">HELP</p><a href="contact.html">Contact us</a><a href="account.html">My account</a><a href="cart.html">Shopping bag</a></div>
+    <p class="copyright">© 2026 LABESNI. STUDENT FRONTEND PROJECT.</p>
   </footer>
-
+  <div id="siteMsg" class="siteMsg" role="status"></div>
+  <script src="script.js"></script>
 </body>
 </html>
