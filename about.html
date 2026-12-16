@@ -1,72 +1,35 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="About LABESNI: everyday basics from Beirut that all match each other.">
-  <title>LABESNI | About</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LABESNI — everyday pieces, thoughtfully selected.">
+  <title>About | LABESNI</title>
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
 </head>
 <body>
-  <header>
-    <a href="index.html" class="logo">LABESNI</a>
-    <nav aria-label="Main">
-      <a href="index.html">Home</a>
-      <a href="men.html">Men</a>
-      <a href="women.html">Women</a>
-      <a href="about.html" class="active" aria-current="page">About</a>
-      <a href="feedback.html">Feedback</a>
-      <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+  <div class="topLine">COMPLIMENTARY DELIVERY ON ORDERS OVER $60</div>
+  <header class="siteHeader">
+    <a class="logo" href="index.html">LABESNI<span>.</span></a>
+    <button class="menuBtn" id="menuBtn" aria-label="Open navigation">☰</button>
+    <nav class="mainNav" id="mainNav">
+      <a href="index.html">Home</a><a href="men.html">Men</a><a href="women.html">Women</a><a href="about.html">About</a><a href="contact.html">Contact</a>
     </nav>
+    <div class="headerActions"><a href="login.html" id="accountLink">Login</a><a href="cart.html" class="cartLink">Bag <span id="cartCount">0</span></a></div>
   </header>
-
-  <main class="section">
-    <h1>About LABESNI</h1>
-
-    <!-- Our story: text on the left, image on the right -->
-    <section class="about-story">
-      <div class="about-text">
-        <p class="text">LABESNI (<span lang="ar" dir="rtl">لبّسني</span>) is Lebanese for "dress me", what you say when you're running late and just need someone to hand you an outfit that works.</p>
-        <p class="text">That's the idea behind every piece we make: everyday basics in neutral colors that match each other, so getting dressed takes a minute, not twenty.</p>
-        <p class="text">Started in Beirut in 2026 by four university students who were tired of choosing between clothes that look good and clothes that feel good.</p>
-      </div>
-      <img src="images\About us.jpg" alt="Folded LABESNI clothes on a wooden shelf" class="about-img">
-    </section>
-
-    <!-- What makes us different: 3 cards -->
-    <section>
-      <h2>Why LABESNI</h2>
-      <div class="values">
-        <div class="value-card">
-          <h3>Mix and match</h3>
-          <p>Every piece comes in the same neutral palette, so everything goes with everything.</p>
-        </div>
-        <div class="value-card">
-          <h3>Made to be worn daily</h3>
-          <p>Heavyweight cotton and soft knits that keep their shape after many washes.</p>
-        </div>
-        <div class="value-card">
-          <h3>Student prices</h3>
-          <p>Most pieces are under $60, because good basics shouldn't be a luxury.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- The people behind the project -->
-    <section>
-      <h2>Meet the team</h2>
-      <div class="values">
-        <div class="value-card"><h3>Adam Hareb</h3><p>Computer Science</p></div>
-        <div class="value-card"><h3>Majed Jradi</h3><p>Computer Science</p></div>
-        <div class="value-card"><h3>Karim Bou Chakra</h3><p>Computer Science</p></div>
-        <div class="value-card"><h3>Mohammad Shaker</h3><p>Computer Science</p></div>
-      </div>
+  <main>
+    <section class="page active" id="aboutPage">
+      <div class="pageBanner"><p class="eyebrow">OUR POINT OF VIEW</p><h1>Less noise.<br><em>More you.</em></h1><p>LABESNI is built around one simple idea: style should fit into your life.</p></div>
+      <section class="aboutGrid contentSection"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=85" alt="Clothing on a rack"><div><p class="eyebrow">THE LABESNI STORY</p><h2>Everyday style,<br><em>with intention.</em></h2><p>We focus on versatile clothing that feels good, looks effortless and works beyond one season. Our collection is selected around comfort, simple design and pieces that are easy to make your own.</p><p>LABESNI is a student-built frontend e-commerce project created to demonstrate product catalogues, inventory handling, shopping carts and browser-based order management.</p></div></section>
     </section>
   </main>
-
-  <footer>
-    <p>&copy; 2026 LABESNI. Wear what feels like you.</p>
+  <footer class="siteFooter">
+    <div><a class="logo footerLogo" href="index.html">LABESNI<span>.</span></a><p>Everyday pieces. Your own way.</p></div>
+    <div><p class="eyebrow">EXPLORE</p><a href="men.html">Men</a><a href="women.html">Women</a><a href="about.html">About us</a></div>
+    <div><p class="eyebrow">HELP</p><a href="contact.html">Contact us</a><a href="account.html">My account</a><a href="cart.html">Shopping bag</a></div>
+    <p class="copyright">© 2026 LABESNI. STUDENT FRONTEND PROJECT.</p>
   </footer>
+  <div id="siteMsg" class="siteMsg" role="status"></div>
+  <script src="script.js"></script>
 </body>
 </html>

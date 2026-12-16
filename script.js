@@ -1,398 +1,458 @@
-async function loadProducts() {
+// ============================================================
+// LABESNI - Shared JavaScript for all website pages
+// This file controls products, the cart, accounts, orders and stock.
+// ============================================================
 
-    const response = await fetch("products.json");
-    const products = await response.json();
-
-    
-    const menContainer = document.getElementById("men-list");
-
-    if (menContainer) {
-        const menProducts = products.filter(
-            product => product.category === "men"
-        );
-
-        displayProducts(menProducts, menContainer);
-    }
-
-    
-    const womenContainer = document.getElementById("women-list");
-
-    if (womenContainer) {
-        const womenProducts = products.filter(
-            product => product.category === "women"
-        );
-
-        displayProducts(womenProducts, womenContainer);
-    }
-
-    
-    const homeContainer = document.getElementById("home-list");
-
-    if (homeContainer) {
-        displayProducts(products.slice(0, 4), homeContainer);
-    }
+// -------------------- Shared variables --------------------
+// Product information is loaded from data/products.json.
+let products = [];
+// On the first run of this project version, clear old test cart and stock data.
+// The version key prevents this reset from happening on every page refresh.
+if (localStorage.getItem("labesniBuildVersion") !== "2.0") {
+  localStorage.removeItem("labesniCart");
+  localStorage.removeItem("labesniStock");
+  localStorage.setItem("labesniBuildVersion", "2.0");
 }
+// Restore the saved cart and initialize the current product selections.
+let cart = readStorage("labesniCart", []);
+let currentProduct = null;
+let selectedColor = "";
+let selectedSize = "";
+let discountApplied = false;
+let registerMode = false;
 
-
-function displayProducts(products, container) {
-
-    container.innerHTML = "";
-
-    products.forEach(product => {
-
-        const card = document.createElement("div");
-        card.classList.add("card");
-
-        card.innerHTML = `
-            <img src="${product.image}"
-                 alt="${product.name}"
-                 class="product-photo">
-
-            <div class="info">
-                <h3>${product.name}</h3>
-
-                <p>${product.description}</p>
-
-                <p class="price">$${product.price}</p>
-
-                <button class="btn"
-                    onclick="window.location.href='product.html?id=${product.id}'">
-                    View Product
-                </button>
-            </div>
-        `;
-
-        container.appendChild(card);
-    });
-}
-
-loadProducts();
-
-async function setupShop() {
-  const searchInput = document.getElementById("search");
-  const priceFilter = document.getElementById("price-filter");
-
-  
-  if (!searchInput || !priceFilter) return;
-
-  
-  let container = document.getElementById("men-list");
-  let category = "men";
-  if (!container) {
-    container = document.getElementById("women-list");
-    category = "women";
+// Read saved data and convert its JSON string back into a JavaScript value.
+function readStorage(key, defaultValue) {
+  try {
+    let saved = localStorage.getItem(key);
+    return saved ? JSON.parse(saved) : defaultValue;
+  } catch (error) {
+    return defaultValue;
   }
-  if (!container) return;
-
-  
-  const response = await fetch("products.json");
-  const products = await response.json();
-  const list = products.filter(product => product.category === category);
-
-  
-  function update() {
-    const text = searchInput.value.toLowerCase().trim();
-    const limit = priceFilter.value;
-
-    const result = list.filter(product => {
-      let priceOk = true;
-      if (limit === "low") priceOk = product.price < 40;
-      if (limit === "high") priceOk = product.price >= 40;
-
-      const nameOk = product.name.toLowerCase().includes(text);
-      return priceOk && nameOk;
-    });
-
-    
-    displayProducts(result, container);
-
-    
-    if (result.length === 0) {
-      container.innerHTML = "<p>No products match your search.</p>";
-    }
-  }
-
-  searchInput.addEventListener("input", update);
-  priceFilter.addEventListener("change", update);
 }
 
-setupShop();
-
-// Get the cart from localStorage
-function getCart() {
-    return JSON.parse(localStorage.getItem("cart")) || [];
+// Save the current cart and refresh the bag counter.
+function saveCart() {
+  localStorage.setItem("labesniCart", JSON.stringify(cart));
+  updateCartCount();
 }
 
-// Save the cart in localStorage
-function saveCart(cart) {
-    localStorage.setItem("cart", JSON.stringify(cart));
-}
-
-// Update the cart number in the navigation
+// Count all units in the cart and show the total beside the bag link.
 function updateCartCount() {
-    const cartCount = document.getElementById("cart-count");
-
-    if (cartCount) {
-        const cart = getCart();
-
-        const count = cart.reduce((total, item) => {
-            return total + item.quantity;
-        }, 0);
-
-        cartCount.textContent = count;
-    }
+  let count = 0;
+  cart.forEach(function (item) { count += Number(item.quantity) || 0; });
+  let cartCount = document.getElementById("cartCount");
+  if (cartCount) cartCount.textContent = count;
 }
 
-// Add a product to the cart
-function addToCart(product, color, size) {
-    const cart = getCart();
-
-    // Check if the same product with the same options is already in the cart
-    const existingItem = cart.find(item =>
-        item.id === product.id &&
-        item.color === color &&
-        item.size === size
-    );
-
-    if (existingItem) {
-        existingItem.quantity++;
-    } else {
-        cart.push({
-            id: product.id,
-            name: product.name,
-            price: Number(product.price),
-            image: product.image,
-            color: color,
-            size: size,
-            quantity: 1
-        });
-    }
-
-    saveCart(cart);
-    updateCartCount();
-
-    alert("Product added to cart!");
+// Display a short notification when an action succeeds or needs attention.
+function showMessage(message) {
+  let siteMsg = document.getElementById("siteMsg");
+  if (!siteMsg) return;
+  siteMsg.textContent = message;
+  siteMsg.classList.add("show");
+  setTimeout(function () { siteMsg.classList.remove("show"); }, 2500);
 }
 
-// Display the cart on cart.html
-function displayCart() {
-    const cartList = document.getElementById("cart-list");
+// Return the customer who is currently signed in.
+function getCurrentUser() {
+  return readStorage("labesniCurrentUser", null);
+}
 
-    if (!cartList) return;
+// Read and save the list of completed customer orders.
+function getOrders() { return readStorage("labesniOrders", []); }
+function saveOrders(orders) { localStorage.setItem("labesniOrders", JSON.stringify(orders)); }
 
-    const cart = getCart();
-    cartList.innerHTML = "";
+// Get stock for one exact product, color and size combination.
+function getStock(product, color, size) {
+  if (!product || !product.stock || !product.stock[color]) return 0;
+  return Number(product.stock[color][size]) || 0;
+}
 
-    let total = 0;
+// Save the current inventory so stock changes survive a page refresh.
+function saveStock() {
+  let stockData = products.map(function (product) {
+    return { id: product.id, stock: product.stock };
+  });
+  localStorage.setItem("labesniStock", JSON.stringify(stockData));
+}
 
-    if (cart.length === 0) {
-        cartList.innerHTML = "<p>Your cart is empty.</p>";
-    }
+// Apply previously saved inventory values to the products loaded from JSON.
+function loadSavedStock() {
+  let savedStock = readStorage("labesniStock", []);
+  savedStock.forEach(function (savedProduct) {
+    let product = products.find(function (item) { return item.id === savedProduct.id; });
+    if (product && savedProduct.stock) product.stock = savedProduct.stock;
+  });
+}
 
-    cart.forEach((item, index) => {
-        const itemTotal = item.price * item.quantity;
-        total += itemTotal;
+// Build the HTML card used to display one product in a catalogue.
+function makeProductCard(product) {
+  let oldPrice = product.oldPrice ? `<span class="oldPrice">$${product.oldPrice.toFixed(2)}</span>` : "";
+  let badge = product.badge ? `<span class="badgeText">${product.badge}</span>` : "";
+  return `<article class="productCard">
+    <div class="productImage" data-product-id="${product.id}">
+      <img src="${product.image}" alt="${product.name}" loading="lazy">${badge}
+      <button class="quickView" data-action="details" data-product-id="${product.id}">VIEW DETAILS</button>
+    </div>
+    <div class="productInfo"><h3>${product.name}</h3><p>${product.category}</p><p class="price">$${product.price.toFixed(2)}${oldPrice}</p></div>
+  </article>`;
+}
 
-        const cartItem = document.createElement("div");
-        cartItem.classList.add("cart-item");
+// Put product cards into the requested page section.
+function renderProductList(list, containerId, countId) {
+  let container = document.getElementById(containerId);
+  if (!container) return;
+  container.innerHTML = list.map(makeProductCard).join("");
+  if (countId && document.getElementById(countId)) document.getElementById(countId).textContent = list.length + " pieces";
+}
 
-        cartItem.innerHTML = `
-            <img src="${item.image}" alt="${item.name}" width="100">
+// Filter products by category and optionally sort them by price.
+function sortProducts(category, sortValue) {
+  let list = products.filter(function (product) { return product.category === category; });
+  if (sortValue === "low") list.sort(function (a, b) { return a.price - b.price; });
+  if (sortValue === "high") list.sort(function (a, b) { return b.price - a.price; });
+  return list;
+}
 
-            <div>
-                <h3>${item.name}</h3>
-                <p>Price: $${item.price.toFixed(2)}</p>
-                <p>Color: ${item.color}</p>
-                <p>Size: ${item.size}</p>
-                <p>Quantity: ${item.quantity}</p>
-                <p>Subtotal: $${itemTotal.toFixed(2)}</p>
+// Display featured products and the men's and women's catalogues.
+function renderCatalogues() {
+  let menSort = document.getElementById("menSort");
+  let womenSort = document.getElementById("womenSort");
+  if (menSort) renderProductList(sortProducts("Men", menSort.value), "menList", "menCount");
+  if (womenSort) renderProductList(sortProducts("Women", womenSort.value), "womenList", "womenCount");
+  renderProductList(products.slice(0, 4), "featuredList");
+}
 
-                <button class="btn remove-btn" data-index="${index}" type="button">
-                    Remove
-                </button>
-            </div>
-        `;
+// Remember which product was selected, then open its details page.
+function showProductDetails(productId) {
+  localStorage.setItem("labesniSelectedProduct", String(productId));
+  window.location.href = "product.html?id=" + productId;
+}
 
-        cartList.appendChild(cartItem);
+// Display product information, color choices, sizes and live stock.
+function renderProductDetails() {
+  let productDetails = document.getElementById("productDetails");
+  if (!productDetails || !currentProduct) return;
+  let product = currentProduct;
+  let colorsHTML = product.colors.map(function (color) {
+    let selected = color.name === selectedColor ? "selected" : "";
+    return `<button class="colorChoice ${selected}" style="background:${color.hex}" title="${color.name}" aria-label="${color.name}" data-color="${color.name}"></button>`;
+  }).join("");
+  let sizesHTML = product.sizes.map(function (size) {
+    let available = getStock(product, selectedColor, size) > 0;
+    let selected = size === selectedSize ? "selected" : "";
+    return `<button class="sizeChoice ${selected}" data-size="${size}" ${available ? "" : "disabled"}>${size}</button>`;
+  }).join("");
+  let stock = getStock(product, selectedColor, selectedSize);
+  let stockText = stock === 0 ? "Currently out of stock in this size." : stock <= 3 ? `Only ${stock} left in this option.` : `${stock} available in this option.`;
+  let stockClass = stock === 0 ? "out" : stock <= 3 ? "low" : "";
+  let oldPrice = product.oldPrice ? `<span class="oldPrice">$${product.oldPrice.toFixed(2)}</span>` : "";
+  productDetails.innerHTML = `<div class="detailImage"><img src="${product.image}" alt="${product.name}"></div>
+    <div class="detailInfo"><p class="eyebrow">${product.category.toUpperCase()} / LABESNI EDIT</p><h1>${product.name}</h1>
+    <p class="detailPrice">$${product.price.toFixed(2)} ${oldPrice}</p><p class="detailDescription">${product.description}</p>
+    <p class="optionLabel">COLOR — ${selectedColor.toUpperCase()}</p><div class="colorChoices">${colorsHTML}</div>
+    <p class="optionLabel">SIZE</p><div class="sizeChoices">${sizesHTML}</div>
+    <p class="stockMsg ${stockClass}" id="stockMsg">${stockText}</p>
+    <div class="quantityRow"><input class="quantityInput" id="productQuantity" type="number" min="1" max="${stock}" value="1" ${stock === 0 ? "disabled" : ""}>
+    <button class="darkBtn addCartBtn" id="addCartBtn" ${stock === 0 ? "disabled" : ""}>ADD TO BAG</button></div>
+    <p class="formMsg" id="productMsg"></p><p class="optionLabel">PRODUCT DETAILS</p>
+    <p class="detailDescription">Selected with everyday comfort and versatile styling in mind. Stock is shown for each color and size combination.</p></div>`;
+
+  document.querySelectorAll(".colorChoice").forEach(function (button) {
+    button.addEventListener("click", function () {
+      selectedColor = this.dataset.color;
+      if (getStock(product, selectedColor, selectedSize) === 0) {
+        let firstAvailable = product.sizes.find(function (size) { return getStock(product, selectedColor, size) > 0; });
+        selectedSize = firstAvailable || product.sizes[0];
+      }
+      renderProductDetails();
     });
-
-    document.getElementById("total").textContent = total.toFixed(2);
-
-    // Add a click event to each Remove button
-    const removeButtons = document.querySelectorAll(".remove-btn");
-
-    removeButtons.forEach(button => {
-        button.addEventListener("click", function() {
-            const index = Number(this.dataset.index);
-
-            cart.splice(index, 1);
-
-            saveCart(cart);
-            displayCart();
-            updateCartCount();
-        });
-    });
+  });
+  document.querySelectorAll(".sizeChoice:not(:disabled)").forEach(function (button) {
+    button.addEventListener("click", function () { selectedSize = this.dataset.size; renderProductDetails(); });
+  });
+  let addButton = document.getElementById("addCartBtn");
+  if (addButton) addButton.addEventListener("click", addToCart);
 }
 
-// Run cart updates on every page
-updateCartCount();
-displayCart();
+// Validate the selected quantity and add the selected product variant to the cart.
+function addToCart() {
+  let quantity = Number(document.getElementById("productQuantity").value);
+  let available = getStock(currentProduct, selectedColor, selectedSize);
+  let productMsg = document.getElementById("productMsg");
+  let existing = cart.find(function (item) {
+    return item.productId === currentProduct.id && item.color === selectedColor && item.size === selectedSize;
+  });
+  let alreadyInCart = existing ? Number(existing.quantity) : 0;
+  if (!Number.isInteger(quantity) || quantity < 1) { productMsg.textContent = "Please enter a valid quantity."; return; }
+  if (quantity + alreadyInCart > available) { productMsg.textContent = `Only ${Math.max(0, available - alreadyInCart)} more can be added.`; return; }
+  if (existing) existing.quantity += quantity;
+  else cart.push({ productId: currentProduct.id, color: selectedColor, size: selectedSize, quantity: quantity });
+  saveCart();
+  productMsg.textContent = "Added to your bag.";
+  showMessage("Added to your bag.");
+}
 
-async function showProduct() {
+// Add the prices of all cart items to calculate the subtotal.
+function calculateSubtotal() {
+  let subtotal = 0;
+  cart.forEach(function (item) {
+    let product = products.find(function (record) { return record.id === Number(item.productId); });
+    if (product) subtotal += product.price * Number(item.quantity);
+  });
+  return subtotal;
+}
 
-    const response = await fetch("products.json");
-    const products = await response.json();
+// Calculate and display subtotal, discount, delivery and final total.
+function renderSummary(containerId, isCheckout) {
+  let box = document.getElementById(containerId);
+  if (!box) return;
+  let subtotal = calculateSubtotal();
+  let discount = isCheckout && discountApplied ? subtotal * 0.10 : 0;
+  let delivery = subtotal >= 60 ? 0 : 3;
+  box.innerHTML = `<h2>Order summary</h2><div class="summaryLine"><span>Subtotal</span><strong>$${subtotal.toFixed(2)}</strong></div>
+    <div class="summaryLine"><span>Discount</span><strong>−$${discount.toFixed(2)}</strong></div>
+    <div class="summaryLine"><span>Delivery</span><strong>${delivery === 0 ? "FREE" : "$" + delivery.toFixed(2)}</strong></div>
+    <div class="summaryLine total"><span>Total</span><strong>$${(subtotal - discount + delivery).toFixed(2)}</strong></div>
+    ${isCheckout ? "" : `<button class="darkBtn" id="goCheckout">CONTINUE TO CHECKOUT</button>`}
+    <p class="formMsg">Use LABESNI10 for 10% off your items.</p>`;
+  let checkoutButton = document.getElementById("goCheckout");
+  if (checkoutButton) checkoutButton.addEventListener("click", function () { window.location.href = "checkout.html"; });
+}
 
-    // Get the product ID from the URL
-    const params = new URLSearchParams(window.location.search);
-    const id = params.get("id");
+// Display cart items and show an empty-bag message when there are no items.
+function renderCart() {
+  let cartItems = document.getElementById("cartItems");
+  if (!cartItems) return;
+  // Remove invalid cart rows left by older tests or deleted products.
+  cart = cart.filter(function (item) {
+    return products.some(function (product) { return product.id === Number(item.productId); }) && Number(item.quantity) > 0;
+  });
+  saveCart();
+  if (cart.length === 0) {
+    cartItems.innerHTML = `<div class="emptyState"><h2>Your bag is waiting.</h2><p>You haven't added anything yet.</p><a class="darkBtn" href="men.html">EXPLORE THE COLLECTION</a></div>`;
+    document.getElementById("cartSummary").innerHTML = "";
+    return;
+  }
+  cartItems.innerHTML = cart.map(function (item, index) {
+    let product = products.find(function (record) { return record.id === Number(item.productId); });
+    return `<article class="cartItem"><img src="${product.image}" alt="${product.name}">
+      <div><h3>${product.name}</h3><p>${item.color} / Size ${item.size}</p><p>$${product.price.toFixed(2)} each</p>
+      <div class="cartControls"><button data-cart-action="minus" data-cart-index="${index}">−</button><span>${item.quantity}</span><button data-cart-action="plus" data-cart-index="${index}">+</button></div></div>
+      <div><strong>$${(product.price * item.quantity).toFixed(2)}</strong><br><button class="removeBtn" data-cart-action="remove" data-cart-index="${index}">REMOVE</button></div></article>`;
+  }).join("");
+  renderSummary("cartSummary", false);
+}
 
-    // Find the selected product
-    const product = products.find(p => p.id == id);
+// Handle plus, minus and remove actions for a cart item.
+function updateCartItem(index, action) {
+  let item = cart[index];
+  if (!item) return;
+  let product = products.find(function (record) { return record.id === Number(item.productId); });
+  if (action === "remove") cart.splice(index, 1);
+  if (action === "minus") { item.quantity -= 1; if (item.quantity <= 0) cart.splice(index, 1); }
+  if (action === "plus") {
+    let inStock = getStock(product, item.color, item.size);
+    if (item.quantity < inStock) item.quantity += 1;
+    else { showMessage("You have reached the available stock."); return; }
+  }
+  saveCart();
+  renderCart();
+}
 
-    if (!product) {
-        document.getElementById("product-name").textContent = "Product not found";
+// Change the navigation text depending on whether a customer is signed in.
+function updateLoginPage() {
+  let user = getCurrentUser();
+  let accountLink = document.getElementById("accountLink");
+  if (accountLink && user) { accountLink.textContent = "My account"; accountLink.href = "account.html"; }
+  if (accountLink && !user) { accountLink.textContent = "Login"; accountLink.href = "login.html"; }
+  let title = document.getElementById("loginTitle");
+  let intro = document.getElementById("loginIntro");
+  if (title && user) { title.textContent = "You're signed in."; intro.textContent = "Your account is ready."; }
+}
+
+// Show the signed-in customer's details and their own order history.
+function renderAccount() {
+  let container = document.getElementById("accountContent");
+  if (!container) return;
+  let user = getCurrentUser();
+  if (!user) { container.innerHTML = `<div class="emptyState"><h2>Please log in first.</h2><a class="darkBtn" href="login.html">GO TO LOGIN</a></div>`; return; }
+  let orders = getOrders().filter(function (order) { return order.email === user.email; });
+  let orderHTML = orders.length ? orders.map(function (order) {
+    let lines = order.items.map(function (item) { return `<p>${item.name} — ${item.color} / ${item.size} × ${item.quantity}</p>`; }).join("");
+    return `<article class="orderCard"><h3>Order ${order.orderNumber}</h3><p>${order.date} · Status: ${order.status}</p>${lines}<strong>Total: $${Number(order.total).toFixed(2)}</strong></article>`;
+  }).join("") : `<div class="emptyState"><h2>No orders yet.</h2><p>Your completed orders will appear here.</p></div>`;
+  container.innerHTML = `<div class="accountTop"><div><p class="eyebrow">SIGNED IN AS</p><h2>${user.name}</h2><p>${user.email}</p></div><button class="lineBtn" id="logoutBtn">LOG OUT</button></div><h2>Order history</h2>${orderHTML}`;
+  document.getElementById("logoutBtn").addEventListener("click", function () {
+    localStorage.removeItem("labesniCurrentUser"); updateLoginPage(); window.location.href = "index.html";
+  });
+}
+
+// Connect page buttons and forms to their JavaScript event handlers.
+// Each page uses the same script, so elements are checked before use.
+function setupPage() {
+  let backToShop = document.getElementById("backToShop");
+  if (backToShop) backToShop.addEventListener("click", function () {
+    window.location.href = currentProduct && currentProduct.category === "Women" ? "women.html" : "men.html";
+  });
+  let menuBtn = document.getElementById("menuBtn");
+  if (menuBtn) menuBtn.addEventListener("click", function () { document.getElementById("mainNav").classList.toggle("open"); });
+  let menSort = document.getElementById("menSort");
+  if (menSort) menSort.addEventListener("change", function () { renderProductList(sortProducts("Men", this.value), "menList", "menCount"); });
+  let womenSort = document.getElementById("womenSort");
+  if (womenSort) womenSort.addEventListener("change", function () { renderProductList(sortProducts("Women", this.value), "womenList", "womenCount"); });
+
+  document.addEventListener("click", function (event) {
+    let detailButton = event.target.closest("[data-action='details']");
+    let productImage = event.target.closest(".productImage");
+    if (detailButton || productImage) showProductDetails(Number((detailButton || productImage).dataset.productId));
+    let cartButton = event.target.closest("[data-cart-action]");
+    if (cartButton) updateCartItem(Number(cartButton.dataset.cartIndex), cartButton.dataset.cartAction);
+  });
+
+  // -------------------- Login and registration --------------------
+  let loginForm = document.getElementById("loginForm");
+  if (loginForm) loginForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    let email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    let password = document.getElementById("loginPassword").value;
+    let users = readStorage("labesniUsers", []);
+    let user = users.find(function (record) { return record.email === email && record.password === password; });
+    if (!user) { document.getElementById("loginMsg").textContent = "Email or password is incorrect."; return; }
+    localStorage.setItem("labesniCurrentUser", JSON.stringify({ name: user.name, email: user.email }));
+    window.location.href = "account.html";
+  });
+
+  let registerForm = document.getElementById("registerForm");
+  if (registerForm) registerForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    let name = document.getElementById("registerName").value.trim();
+    let email = document.getElementById("registerEmail").value.trim().toLowerCase();
+    let password = document.getElementById("registerPassword").value;
+    let users = readStorage("labesniUsers", []);
+    if (users.some(function (user) { return user.email === email; })) { document.getElementById("registerMsg").textContent = "An account with this email already exists."; return; }
+    users.push({ name: name, email: email, password: password });
+    localStorage.setItem("labesniUsers", JSON.stringify(users));
+    localStorage.setItem("labesniCurrentUser", JSON.stringify({ name: name, email: email }));
+    window.location.href = "account.html";
+  });
+
+  let showLogin = document.getElementById("showLogin");
+  let showRegister = document.getElementById("showRegister");
+  if (showLogin) showLogin.addEventListener("click", function () {
+    document.getElementById("loginForm").classList.remove("hidden"); document.getElementById("registerForm").classList.add("hidden");
+    showLogin.classList.add("selected"); showRegister.classList.remove("selected");
+  });
+  if (showRegister) showRegister.addEventListener("click", function () {
+    document.getElementById("registerForm").classList.remove("hidden"); document.getElementById("loginForm").classList.add("hidden");
+    showRegister.classList.add("selected"); showLogin.classList.remove("selected");
+  });
+
+  // -------------------- Checkout and order creation --------------------
+  let checkoutForm = document.getElementById("checkoutForm");
+  if (checkoutForm) checkoutForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    let user = getCurrentUser();
+    let checkoutMsg = document.getElementById("checkoutMsg");
+    if (!user) { checkoutMsg.textContent = "Please log in or create an account before placing an order."; return; }
+    if (!cart.length) { checkoutMsg.textContent = "Your bag is empty."; return; }
+    let name = document.getElementById("customerName").value.trim();
+    let phone = document.getElementById("customerPhone").value.trim();
+    let address = document.getElementById("customerAddress").value.trim();
+    if (!/^\d{8}$/.test(phone)) { checkoutMsg.textContent = "Phone number must contain exactly 8 digits."; return; }
+
+    // Validate every cart line before changing any stock.
+    for (let i = 0; i < cart.length; i++) {
+      let item = cart[i];
+      let product = products.find(function (record) { return record.id === Number(item.productId); });
+      if (!product || getStock(product, item.color, item.size) < Number(item.quantity)) {
+        checkoutMsg.textContent = "Some items no longer have enough stock. Please review your bag.";
         return;
+      }
     }
 
-    // Display product information
-    document.getElementById("product-img").innerHTML =
-        `<img src="${product.image}" alt="${product.name}">`;
+    // Calculate the final order amounts before creating the order record.
+    let subtotal = calculateSubtotal();
+    let discount = discountApplied ? subtotal * 0.10 : 0;
+    let delivery = subtotal >= 60 ? 0 : 3;
+    let order = {
+      orderNumber: "LB" + Date.now().toString().slice(-7), email: user.email, name: name, phone: phone, address: address,
+      date: new Date().toLocaleDateString(), status: "Order received",
+      items: cart.map(function (item) {
+        let product = products.find(function (record) { return record.id === Number(item.productId); });
+        return { productId: product.id, name: product.name, color: item.color, size: item.size, quantity: Number(item.quantity), price: product.price };
+      }),
+      subtotal: subtotal, discount: discount, delivery: delivery, total: subtotal - discount + delivery
+    };
 
-    document.getElementById("product-name").textContent = product.name;
-    document.getElementById("product-price").textContent = product.price;
-    document.getElementById("product-desc").textContent = product.description;
-
-    // Get the Color and Size dropdowns
-    const colorSelect = document.getElementById("color");
-    const sizeSelect = document.getElementById("size");
-
-    // Add the available colors
-    product.colors.forEach(color => {
-        const option = document.createElement("option");
-        option.value = color;
-        option.textContent = color;
-        colorSelect.appendChild(option);
+    // Deduct the exact color and size quantities, then save stock immediately.
+    cart.forEach(function (item) {
+      let product = products.find(function (record) { return record.id === Number(item.productId); });
+      product.stock[item.color][item.size] = getStock(product, item.color, item.size) - Number(item.quantity);
     });
+    saveStock();
+    // Keep the completed order in Local Storage, then empty the shopping bag.
+    let orders = getOrders(); orders.push(order); saveOrders(orders);
+    cart = []; saveCart(); discountApplied = false;
+    checkoutForm.reset();
+    window.location.href = "account.html?ordered=1";
+  });
 
-    // Add the available sizes
-    product.sizes.forEach(size => {
-        const option = document.createElement("option");
-        option.value = size;
-        option.textContent = size;
-        sizeSelect.appendChild(option);
-    });
+  let applyDiscount = document.getElementById("applyDiscount");
+  if (applyDiscount) applyDiscount.addEventListener("click", function () {
+    let code = document.getElementById("discountCode").value.trim().toUpperCase();
+    let msg = document.getElementById("discountMsg");
+    if (code === "LABESNI10") { discountApplied = true; msg.textContent = "10% discount applied."; }
+    else { discountApplied = false; msg.textContent = "That discount code is not valid."; }
+    renderSummary("checkoutSummary", true);
+  });
 
-    // Add the product to the cart when the button is clicked
-    const addButton = document.getElementById("add-btn");
+  // -------------------- Contact form and feedback --------------------
+  let feedbackForm = document.getElementById("feedbackForm");
+  if (feedbackForm) feedbackForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    let feedbackList = readStorage("labesniFeedback", []);
+    feedbackList.push({ name: document.getElementById("feedbackName").value.trim(), email: document.getElementById("feedbackEmail").value.trim(), message: document.getElementById("feedbackText").value.trim(), date: new Date().toLocaleDateString() });
+    localStorage.setItem("labesniFeedback", JSON.stringify(feedbackList));
+    feedbackForm.reset(); document.getElementById("feedbackMsg").textContent = "Thank you. Your feedback has been saved.";
+  });
 
-    addButton.addEventListener("click", function() {
-
-        const selectedColor = colorSelect.value;
-        const selectedSize = sizeSelect.value;
-
-        if (selectedColor === "" || selectedSize === "") {
-            alert("Please select a color and a size!");
-            return;
-        }
-
-        addToCart(product, selectedColor, selectedSize);
-    });
+  updateCartCount(); updateLoginPage();
 }
 
-if (document.getElementById("product-img")) {
-    showProduct();
-}
+// Start the website: connect events, load products, restore stock and render pages.
+async function startWebsite() {
+  setupPage();
+  try {
+    let response = await fetch("data/products.json");
+    if (!response.ok) throw new Error("Product file could not be loaded.");
+    // Convert the products JSON file into a JavaScript array.
+    products = await response.json();
+    loadSavedStock();
+    renderCatalogues();
 
-
-
-// Discount code function
-const applyBtn = document.getElementById("apply-btn");
-
-if (applyBtn) {
-    applyBtn.addEventListener("click", function() {
-
-        const code = document.getElementById("code").value.trim();
-        const total = document.getElementById("total");
-        const message = document.getElementById("code-msg");
-
-        // Calculate the original cart total
-        const cart = getCart();
-        const currentTotal = cart.reduce((sum, item) => {
-            return sum + item.price * item.quantity;
-        }, 0);
-
-        if (code === "LABESNI10") {
-            const newTotal = currentTotal * 0.90;
-            total.textContent = newTotal.toFixed(2);
-
-            message.textContent = "10% discount applied successfully!";
-            message.style.color = "green";
-
-        } else if (code === "") {
-            total.textContent = currentTotal.toFixed(2);
-            message.textContent = "Please enter your discount code!";
-            message.style.color = "red";
-
-        } else {
-            total.textContent = currentTotal.toFixed(2);
-            message.textContent = "Invalid discount code!";
-            message.style.color = "red";
-        }
-    });
-}
-
-// Function for displaying place order messages
-function showMessage(message, color) {
-    const cartMsg = document.getElementById("cart-msg");
-
-    if (cartMsg) {
-        cartMsg.textContent = message;
-        cartMsg.style.color = color;
+    if (document.getElementById("productDetails")) {
+      let params = new URLSearchParams(window.location.search);
+      let productId = Number(params.get("id") || localStorage.getItem("labesniSelectedProduct"));
+      currentProduct = products.find(function (product) { return product.id === productId; });
+      if (currentProduct) {
+        selectedColor = currentProduct.colors[0].name;
+        selectedSize = currentProduct.sizes.find(function (size) { return getStock(currentProduct, selectedColor, size) > 0; }) || currentProduct.sizes[0];
+        renderProductDetails();
+      } else {
+        document.getElementById("productDetails").innerHTML = `<div class="emptyState"><h2>Product not found.</h2><a class="darkBtn" href="men.html">BACK TO SHOP</a></div>`;
+      }
     }
+    renderCart();
+    if (document.getElementById("checkoutSummary")) renderSummary("checkoutSummary", true);
+    renderAccount();
+    if (window.location.search.includes("ordered=1")) showMessage("Order placed successfully. Thank you!");
+  } catch (error) {
+    console.error(error);
+    let featured = document.getElementById("featuredList");
+    if (featured) featured.innerHTML = `<p>Could not load products. Please open the project using VS Code Live Server.</p>`;
+  }
 }
 
-// Place order function
-const checkoutBtn = document.getElementById("checkout-btn");
-
-if (checkoutBtn) {
-    checkoutBtn.addEventListener("click", function() {
-
-        const name = document.getElementById("c-name").value.trim();
-        const phone = document.getElementById("c-phone").value.trim();
-        const address = document.getElementById("c-address").value.trim();
-
-        if (getCart().length === 0) {
-            showMessage("Your cart is empty!", "orange");
-        }
-
-        else if (name === "") {
-            showMessage("Please enter your full name!", "orange");
-        }
-
-        else if (phone === "") {
-            showMessage("Please enter your phone number!", "orange");
-        }
-
-        else if (address === "") {
-            showMessage("Please enter your address!", "orange");
-        }
-
-        else if (!/^[0-9]{8}$/.test(phone)) {
-            showMessage("Phone number must contain exactly 8 digits!", "orange");
-        }
-
-        else {
-            showMessage("Your order has been placed successfully!", "green");
-
-            // Clear the cart after placing the order
-            saveCart([]);
-            displayCart();
-            updateCartCount();
-
-            document.getElementById("c-name").value = "";
-            document.getElementById("c-phone").value = "";
-            document.getElementById("c-address").value = "";
-        }
-    });
-}
+startWebsite();
