@@ -150,13 +150,20 @@ function renderProductList(list, containerId, countId) {
   container.innerHTML = list.map(makeProductCard).join("");
 
   if (countId && document.getElementById(countId)) {
-    document.getElementById(countId).textContent = list.length + " pieces";
-  }
+    document.getElementById(countId).textContent = list.length + (list.length === 1 ? " piece" : " pieces");}
 }
 
-function sortProducts(category, sortValue) {
+function sortProducts(category, sortValue, searchText) {
+  let search = (searchText || "").trim().toLowerCase();
+
   let list = products.filter(function (product) {
-    return product.category === category;
+    if (product.category !== category) return false;
+    if (!search) return true;
+
+    // Match the search against the name, description and colour names
+    let colours = (product.colors || []).map(function (c) { return c.name; }).join(" ");
+    let text = (product.name + " " + product.description + " " + colours).toLowerCase();
+    return text.includes(search);
   });
 
   if (sortValue === "low") {
@@ -174,25 +181,28 @@ function sortProducts(category, sortValue) {
   return list;
 }
 
+// Re-draws the Men or Women page using the current sort and search
+function refreshCategory(category) {
+  let key = category.toLowerCase(); // "men" or "women"
+  let sortBox = document.getElementById(key + "Sort");
+  if (!sortBox) return;
+
+  let searchBox = document.getElementById(key + "Search");
+  let searchText = searchBox ? searchBox.value : "";
+  let list = sortProducts(category, sortBox.value, searchText);
+
+  renderProductList(list, key + "List", key + "Count");
+
+  if (!list.length) {
+    document.getElementById(key + "List").innerHTML =
+      '<div class="noResults"><p>No pieces match your search.</p>' +
+      '<button type="button" class="lineBtn" data-clear-search="' + key + '">CLEAR SEARCH</button></div>';
+  }
+}
+
 function renderCatalogues() {
-  let menSort = document.getElementById("menSort");
-  let womenSort = document.getElementById("womenSort");
-
-  if (menSort) {
-    renderProductList(
-      sortProducts("Men", menSort.value),
-      "menList",
-      "menCount"
-    );
-  }
-
-  if (womenSort) {
-    renderProductList(
-      sortProducts("Women", womenSort.value),
-      "womenList",
-      "womenCount"
-    );
-  }
+  refreshCategory("Men");
+  refreshCategory("Women");
 
   let featuredMen = products
     .filter(function (product) {
@@ -704,21 +714,24 @@ function setupPage() {
     });
   }
 
-  let menSort = document.getElementById("menSort");
+  // -------------------- Men / Women: sort and search --------------------
+  ["Men", "Women"].forEach(function (category) {
+    let key = category.toLowerCase();
+    let sortBox = document.getElementById(key + "Sort");
+    let searchBox = document.getElementById(key + "Search");
 
-  if (menSort) {
-    menSort.addEventListener("change", function () {
-      renderProductList(sortProducts("Men", this.value), "menList", "menCount");
-    });
-  }
+    if (sortBox) sortBox.addEventListener("change", function () { refreshCategory(category); });
+    if (searchBox) searchBox.addEventListener("input", function () { refreshCategory(category); });
+  });
 
-  let womenSort = document.getElementById("womenSort");
-
-  if (womenSort) {
-    womenSort.addEventListener("change", function () {
-      renderProductList(sortProducts("Women", this.value), "womenList", "womenCount");
-    });
-  }
+  // "Clear search" button shown when nothing matches
+  document.addEventListener("click", function (event) {
+    let clearBtn = event.target.closest("[data-clear-search]");
+    if (!clearBtn) return;
+    let key = clearBtn.dataset.clearSearch;
+    document.getElementById(key + "Search").value = "";
+    refreshCategory(key === "men" ? "Men" : "Women");
+  });
 
   document.addEventListener("click", function (event) {
     let detailButton = event.target.closest("[data-action='details']");

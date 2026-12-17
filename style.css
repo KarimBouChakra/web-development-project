@@ -1764,3 +1764,35 @@ select {
 .feedbackUser strong {
     color: var(--accent);
 }
+/* ---------- Men / Women: search next to sort ---------- */
+.catalogControls {
+    display: flex;
+    gap: 12px;
+    align-items: stretch;
+}
+.catalogControls input[type="search"] {
+    width: 260px;
+    border: 1px solid var(--line);
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23777' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.5 4.5'/%3E%3C/svg%3E") no-repeat 13px center / 17px;
+    padding: 11px 13px 11px 40px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color .2s;
+}
+.catalogControls input[type="search"]:focus { border-color: var(--ink); }
+.catalogControls input[type="search"]::placeholder { color: var(--muted); }
+
+/* Shown when the search finds nothing */
+.noResults {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+}
+.noResults p { margin: 0 0 18px; }
+
+@media (max-width: 650px) {
+    .catalogTools { flex-direction: column; align-items: stretch; gap: 12px; }
+    .catalogControls { flex-direction: column; }
+    .catalogControls input[type="search"] { width: 100%; }
+}
