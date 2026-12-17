@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="LABESNI — everyday pieces, thoughtfully selected.">
   <title>Checkout | LABESNI</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
   <div class="topLine">COMPLIMENTARY DELIVERY ON ORDERS OVER $60</div>
@@ -23,7 +23,13 @@
       <section class="checkoutLayout contentSection">
         <form id="checkoutForm" class="checkoutForm">
           <h2>Delivery information</h2>
-          <label for="customerName">Full name</label><input id="customerName" type="text" required>
+          <!-- Shown when logged in: the order uses the account name -->
+          <p id="checkoutUser" class="feedbackUser" hidden></p>
+
+          <!-- Shown when logged out: guests type their name -->
+          <div id="checkoutNameField" class="fieldGroup">
+            <label for="customerName">Full name</label><input id="customerName" type="text" required>
+          </div>
           <label for="customerPhone">Phone number (8 digits)</label><input id="customerPhone" type="tel" inputmode="numeric" maxlength="8" required>
           <label for="customerAddress">Delivery address</label><textarea id="customerAddress" rows="3" required></textarea>
           <label for="discountCode">Discount code</label><div class="discountRow"><input id="discountCode" type="text" placeholder="Enter code"><button type="button" class="lineBtn" id="applyDiscount">APPLY</button></div>
@@ -107,6 +113,6 @@
     <p class="copyright">© 2026 LABESNI. STUDENT FRONTEND PROJECT.</p>
   </footer>
   <div id="siteMsg" class="siteMsg" role="status"></div>
-  <script src="script.js"></script>
+  <script src="script.js?v=15"></script>
 </body>
 </html>

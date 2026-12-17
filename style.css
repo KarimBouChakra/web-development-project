@@ -1442,3 +1442,325 @@ select {
 .paymentFields { margin-top: 20px; }
 .paymentFields input { display: block; width: 100%; margin: 8px 0 15px; }
 .paymentNote { margin-top: 15px; font-size: 12px; color: #777; }
+
+/* ============================================================
+   Feedback section
+   ============================================================ */
+
+.feedbackSection {
+    background: var(--paper);
+    padding-top: 85px;
+    padding-bottom: 90px;
+}
+
+.feedbackHeader {
+    text-align: center;
+    max-width: 580px;
+    margin: 0 auto 45px;
+}
+
+.feedbackHeader h2 {
+    font-size: 42px;
+    font-weight: 500;
+    margin: 0 0 15px;
+}
+
+.feedbackHeader h2 em,
+.feedbackReviews h2 em {
+    font-family: Georgia, serif;
+    font-weight: 500;
+}
+
+.feedbackHeader > p:last-child {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.feedbackLayout {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 35px;
+    max-width: 1050px;
+    margin: auto;
+    align-items: stretch;
+}
+
+.feedbackForm {
+    max-width: none;
+    margin: 0;
+    padding: 38px;
+    background: #fff;
+}
+
+.feedbackForm h3 {
+    font-size: 23px;
+    font-weight: 500;
+    margin: 0 0 8px;
+}
+
+.feedbackSubtitle {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.feedbackForm input,
+.feedbackForm select,
+.feedbackForm textarea {
+    width: 100%;
+    border: 1px solid var(--line);
+    padding: 14px;
+    background: #fff;
+    color: var(--ink);
+    outline: none;
+    resize: vertical;
+}
+
+.feedbackForm input:focus,
+.feedbackForm select:focus,
+.feedbackForm textarea:focus {
+    border-color: var(--accent);
+}
+
+.feedbackForm .darkBtn {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.feedbackSide {
+    background: var(--ink);
+    color: #fff;
+    padding: 45px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.feedbackSide .eyebrow {
+    color: #c5a18f;
+}
+
+.feedbackSide h3 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    line-height: 1.25;
+    font-weight: 400;
+    margin: 10px 0 18px;
+}
+
+.feedbackSide > p:not(.eyebrow) {
+    color: #bbb;
+    line-height: 1.9;
+}
+
+.feedbackQuote {
+    border-top: 1px solid #444;
+    margin-top: 35px;
+    padding-top: 20px;
+}
+
+.feedbackQuote span {
+    font-family: Georgia, serif;
+    font-size: 55px;
+    color: var(--accent);
+    line-height: 1;
+}
+
+.feedbackQuote p {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-style: italic;
+    color: #eee;
+}
+
+.feedbackReviews {
+    max-width: 1050px;
+    margin: 80px auto 0;
+}
+
+.feedbackReviews .sectionHead h2 {
+    font-size: 32px;
+}
+
+.feedbackList {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.feedbackCard {
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 25px;
+}
+
+.feedbackCard h3 {
+    font-size: 14px;
+    margin: 0 0 8px;
+    color: var(--accent);
+}
+
+.feedbackCard p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.feedbackCard .feedbackProduct {
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+    .feedbackLayout {
+        grid-template-columns: 1fr;
+    }
+
+    .feedbackSide {
+        min-height: 300px;
+    }
+
+    .feedbackList {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .feedbackSection {
+        padding: 55px 5%;
+    }
+
+    .feedbackHeader h2 {
+        font-size: 32px;
+    }
+
+    .feedbackForm {
+        padding: 25px 20px;
+    }
+
+    .feedbackSide {
+        padding: 35px 25px;
+    }
+
+    .feedbackSide h3 {
+        font-size: 30px;
+    }
+
+    .feedbackList {
+        grid-template-columns: 1fr;
+    }
+
+    .feedbackReviews {
+        margin-top: 55px;
+    }
+}
+
+/* ============================================================
+   Order History
+   ============================================================ */
+
+/* Cards sit in a grid: each card is at least 260px wide and the grid
+   fits as many as the screen allows (4 on a laptop, 1 on a phone) */
+#orderHistory {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+/* The title and the "No orders yet" message take a full row */
+#orderHistory > h2,
+#orderHistory > .emptyState {
+    grid-column: 1 / -1;
+}
+
+#orderHistory > h2 {
+    margin-bottom: 9px;
+}
+
+#orderHistory .orderCard {
+    margin: 0;
+    box-sizing: border-box;
+}
+/* Reviews on the Men / Women / product pages */
+.categoryReviews {
+    padding-top: 0;
+}
+
+.categoryReviews .feedbackReviews {
+    margin-top: 20px;
+}
+
+.productReviews #productReviewCount {
+    color: var(--muted);
+    font-size: 18px;
+}
+
+.feedbackEmpty {
+    grid-column: 1 / -1;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* Feedback form: logged-in name and logged-out prompt */
+.feedbackUser {
+    font-size: 13px;
+    font-weight: 700;
+    margin: 0 0 18px;
+}
+
+.feedbackLoginPrompt p {
+    color: var(--muted);
+    margin: 0 0 18px;
+}
+
+/* Make the HTML hidden attribute always win over display rules */
+[hidden] {
+    display: none !important;
+}
+
+/* "Your review is for: ..." line above the feedback box */
+.feedbackFor {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 18px;
+}
+
+.feedbackFor strong {
+    color: var(--accent);
+}
+
+/* Big thank-you after a review is sent */
+.feedbackThanks {
+    padding: 10px 0;
+}
+
+.feedbackThanksTitle {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 34px;
+    line-height: 1.2;
+    color: var(--accent);
+    margin: 0 0 14px;
+}
+
+.feedbackThanks p:not(.feedbackThanksTitle) {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0 0 24px;
+}
+
+/* A wrapper around label + field keeps the same one-column form layout */
+.fieldGroup {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Customer name in "Posting as / Sending as / Ordering as": same colour as the product */
+.feedbackUser strong {
+    color: var(--accent);
+}

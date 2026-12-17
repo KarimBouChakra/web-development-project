@@ -1,35 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="LABESNI — everyday pieces, thoughtfully selected.">
   <title>My account | LABESNI</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=15">
 </head>
+
 <body>
   <div class="topLine">COMPLIMENTARY DELIVERY ON ORDERS OVER $60</div>
   <header class="siteHeader">
     <a class="logo" href="index.html">LABESNI<span>.</span></a>
     <button class="menuBtn" id="menuBtn" aria-label="Open navigation">☰</button>
     <nav class="mainNav" id="mainNav">
-      <a href="index.html">Home</a><a href="men.html">Men</a><a href="women.html">Women</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+      <a href="index.html">Home</a><a href="men.html">Men</a><a href="women.html">Women</a><a
+        href="about.html">About</a><a href="contact.html">Contact</a>
     </nav>
-    <div class="headerActions"><a href="login.html" id="accountLink">Login</a><a href="cart.html" class="cartLink">Bag <span id="cartCount">0</span></a></div>
+    <div class="headerActions"><a href="login.html" id="accountLink">Login</a><a href="cart.html" class="cartLink">Bag
+        <span id="cartCount">0</span></a></div>
   </header>
   <main>
     <section class="page active" id="accountPage">
-      <div class="pageBanner smallBanner"><p class="eyebrow">YOUR SPACE</p><h1>My account<span>.</span></h1><p>Manage your details and see your previous orders.</p></div>
+      <div class="pageBanner smallBanner">
+        <p class="eyebrow">YOUR SPACE</p>
+        <h1>My account<span>.</span></h1>
+        <p>Manage your details and see your previous orders.</p>
+      </div>
       <section class="contentSection accountContent" id="accountContent"></section>
+      <div class="accountBottom">
+        <!-- Hidden until a logged-in customer is detected (see setupProductFeedback) -->
+        <section class="feedbackSection contentSection" id="feedbackSection" hidden>
+          <div class="feedbackHeader">
+            <p class="eyebrow">YOUR EXPERIENCE</p>
+            <h2>We value your <em>feedback.</em></h2>
+            <p>Share your thoughts with us and help us improve your experience.</p>
+          </div>
+
+          <div class="feedbackLayout">
+
+            <div class="formPanel feedbackForm">
+              <h3>Share your thoughts</h3>
+              <p class="feedbackSubtitle">Tell us about your experience with our products.</p>
+
+              <!-- Shown when logged in: the review is posted with this name -->
+              <p id="feedbackUser" class="feedbackUser" hidden></p>
+
+              <!-- Shown when logged in but nothing has been bought yet -->
+              <div id="feedbackNoOrder" class="feedbackLoginPrompt" hidden>
+                <p>You can share feedback after your first purchase.</p>
+                <a class="darkBtn" href="men.html">START SHOPPING</a>
+              </div>
+
+              <!-- Shown after the last purchased item has been reviewed -->
+              <div id="feedbackThanks" class="feedbackThanks" hidden>
+                <p class="feedbackThanksTitle">Thank you for your feedback!</p>
+                <p id="feedbackThanksText"></p>
+                <a class="darkBtn" href="men.html">SHOP AGAIN</a>
+              </div>
+
+
+              <form id="productFeedbackForm">
+                <!-- The product is filled in automatically: the last item bought -->
+                <p class="feedbackFor">Your review is for: <strong id="feedbackProductLine"></strong></p>
+
+                <label for="feedback">Your feedback</label>
+                <textarea id="feedback" rows="5" placeholder="Write your experience here..." required></textarea>
+
+                <button class="darkBtn" id="send-btn" type="submit">
+                  SEND FEEDBACK
+                </button>
+
+                <p id="note" class="formMsg"></p>
+              </form>
+            </div>
+
+            <div class="feedbackSide">
+              <p class="eyebrow">YOUR VOICE MATTERS</p>
+              <h3>Every opinion makes a difference.</h3>
+              <p>
+                Whether you loved your purchase or have suggestions,
+                we would love to hear from you.
+              </p>
+              <div class="feedbackQuote">
+                <span>“</span>
+                <p>Great experiences start with listening.</p>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="feedbackReviews">
+            <div class="sectionHead">
+              <h2>Recent <em>reviews.</em></h2>
+            </div>
+            <div id="feedbackList" class="feedbackList"></div>
+          </div>
+        </section>
+        <section class="contentSection orderHistorySection" id="orderHistory"></section>
+      </div>
     </section>
   </main>
   <footer class="siteFooter">
-    <div><a class="logo footerLogo" href="index.html">LABESNI<span>.</span></a><p>Everyday pieces. Your own way.</p></div>
-    <div><p class="eyebrow">EXPLORE</p><a href="men.html">Men</a><a href="women.html">Women</a><a href="about.html">About us</a></div>
-    <div><p class="eyebrow">HELP</p><a href="contact.html">Contact us</a><a href="account.html">My account</a><a href="cart.html">Shopping bag</a></div>
+    <div><a class="logo footerLogo" href="index.html">LABESNI<span>.</span></a>
+      <p>Everyday pieces. Your own way.</p>
+    </div>
+    <div>
+      <p class="eyebrow">EXPLORE</p><a href="men.html">Men</a><a href="women.html">Women</a><a href="about.html">About
+        us</a>
+    </div>
+    <div>
+      <p class="eyebrow">HELP</p><a href="contact.html">Contact us</a><a href="account.html">My account</a><a
+        href="cart.html">Shopping bag</a>
+    </div>
     <p class="copyright">© 2026 LABESNI. STUDENT FRONTEND PROJECT.</p>
   </footer>
   <div id="siteMsg" class="siteMsg" role="status"></div>
-  <script src="script.js"></script>
+  <script src="script.js?v=15"></script>
 </body>
+
 </html>

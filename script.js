@@ -62,6 +62,23 @@ function getCurrentUser() {
   return readStorage("labesniCurrentUser", null);
 }
 
+// Writes a line like "Posting as <strong>Maya</strong>" into an element.
+// The name goes in <strong> so CSS can colour it like the product name.
+// textContent is used (not innerHTML) so a name can never inject HTML.
+function showUserLine(element, label, name, extra) {
+  element.textContent = label + " ";
+
+  let strong = document.createElement("strong");
+  strong.textContent = name;
+  element.appendChild(strong);
+
+  if (extra) {
+    element.appendChild(document.createTextNode(" " + extra));
+  }
+
+  element.hidden = false;
+}
+
 function getOrders() {
   return readStorage("labesniOrders", []);
 }
@@ -510,8 +527,11 @@ function updateLoginPage() {
   }
 }
 
+
 function renderAccount() {
   let container = document.getElementById("accountContent");
+  let historyContainer = document.getElementById("orderHistory");
+
   if (!container) return;
 
   let user = getCurrentUser();
@@ -521,6 +541,8 @@ function renderAccount() {
       <h2>Please log in first.</h2>
       <a class="darkBtn" href="login.html">GO TO LOGIN</a>
     </div>`;
+
+    if (historyContainer) historyContainer.innerHTML = "";
     return;
   }
 
@@ -546,6 +568,7 @@ function renderAccount() {
     <p>Your completed orders will appear here.</p>
   </div>`;
 
+  // Account information
   container.innerHTML = `<div class="accountTop">
     <div>
       <p class="eyebrow">SIGNED IN AS</p>
@@ -553,9 +576,15 @@ function renderAccount() {
       <p>${user.email}</p>
     </div>
     <button class="lineBtn" id="logoutBtn">LOG OUT</button>
-  </div>
-  <h2>Order history</h2>
-  ${orderHTML}`;
+  </div>`;
+
+  // Order history
+  if (historyContainer) {
+    historyContainer.innerHTML = `
+      <h2>Order history</h2>
+      ${orderHTML}
+    `;
+  }
 
   document.getElementById("logoutBtn").addEventListener("click", function () {
     localStorage.removeItem("labesniCurrentUser");
@@ -563,6 +592,7 @@ function renderAccount() {
     window.location.href = "index.html";
   });
 }
+
 
 // -------------------- Payment interface --------------------
 
@@ -831,6 +861,19 @@ function setupPage() {
     // Add card formatting and payment method switching.
     setupPayment();
 
+    // Logged in: hide the name field and use the account name instead
+    let checkoutUserNow = getCurrentUser();
+
+    if (checkoutUserNow) {
+      let checkoutUserLine = document.getElementById("checkoutUser");
+      showUserLine(checkoutUserLine, "Ordering as", checkoutUserNow.name);
+
+      document.getElementById("checkoutNameField").hidden = true;
+
+      // Hidden fields must not be "required", or the browser blocks ordering
+      document.getElementById("customerName").required = false;
+    }
+
     checkoutForm.addEventListener("submit", function (event) {
       event.preventDefault();
 
@@ -842,7 +885,10 @@ function setupPage() {
         return;
       }
 
-      let name = document.getElementById("customerName").value.trim();
+      // Name: from the account if logged in, otherwise from the form
+      let name = user
+        ? user.name
+        : document.getElementById("customerName").value.trim();
       let phone = document.getElementById("customerPhone").value.trim();
       let address = document.getElementById("customerAddress").value.trim();
 
@@ -1075,40 +1121,79 @@ function setupPage() {
     }
   }
 
-  // -------------------- Contact form and feedback --------------------
+// -------------------- Contact form --------------------
 
-  let feedbackForm = document.getElementById("feedbackForm");
+let contactForm = document.getElementById("feedbackForm");
 
-  if (feedbackForm) {
-    feedbackForm.addEventListener("submit", function (event) {
-      event.preventDefault();
+if (contactForm && document.getElementById("feedbackName")) {
+  let contactUserNow = getCurrentUser();
 
-      let feedbackList = readStorage("labesniFeedback", []);
+  // Logged in: hide the name and email fields and use the account instead
+  if (contactUserNow) {
+    let contactUserLine = document.getElementById("contactUser");
+    showUserLine(contactUserLine, "Sending as", contactUserNow.name,
+      "(" + contactUserNow.email + ")");
 
-      feedbackList.push({
-        name: document.getElementById("feedbackName").value.trim(),
-        email: document.getElementById("feedbackEmail").value.trim(),
-        email: document.getElementById("feedbackEmail").value.trim(), subject: document.getElementById("feedbackSubject").value,
-        message: document.getElementById("feedbackText").value.trim(),
-        date: new Date().toLocaleDateString()
-      });
+    document.getElementById("contactGuestFields").hidden = true;
 
-      localStorage.setItem("labesniFeedback", JSON.stringify(feedbackList));
-
-      feedbackForm.reset();
-      document.getElementById("feedbackMsg").textContent =
-        "Thank you. Your feedback has been saved.";
-    });
+    // Hidden fields must not be "required", or the browser blocks sending
+    document.getElementById("feedbackName").required = false;
+    document.getElementById("feedbackEmail").required = false;
   }
 
-  updateCartCount();
-  updateLoginPage();
+  contactForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    // Name and email: from the account if logged in, otherwise from the form
+    let contactUser = getCurrentUser();
+    let name = contactUser
+      ? contactUser.name
+      : document.getElementById("feedbackName").value.trim();
+    let email = contactUser
+      ? contactUser.email
+      : document.getElementById("feedbackEmail").value.trim();
+    let subject = document.getElementById("feedbackSubject").value;
+    let message = document.getElementById("feedbackText").value.trim();
+    let feedbackMsg = document.getElementById("feedbackMsg");
+
+    // "required" accepts spaces only, so check the trimmed values too
+    if (!name || !email || !subject || !message) {
+      feedbackMsg.textContent = "Please fill in all fields.";
+      return;
+    }
+
+    let feedbackList = readStorage("labesniFeedback", []);
+
+    feedbackList.push({
+      name: name,
+      email: email,
+      subject: subject,
+      message: message,
+      date: new Date().toLocaleDateString()
+    });
+
+    localStorage.setItem("labesniFeedback", JSON.stringify(feedbackList));
+
+    contactForm.reset();
+    document.getElementById("feedbackMsg").textContent =
+      "Thank you. Your feedback has been saved.";
+  });
+}
+
+// Product reviews form
+setupProductFeedback();
 }
 
 // -------------------- Start website --------------------
 
 async function startWebsite() {
   setupPage();
+
+  // Header link: "Login" when logged out, "My account" when logged in
+  updateLoginPage();
+
+  // Header bag counter: show how many items are in the bag on every page
+  updateCartCount();
 
   try {
     let response = await fetch("data/products.json");
@@ -1121,6 +1206,8 @@ async function startWebsite() {
 
     loadSavedStock();
     renderCatalogues();
+    displayProductFeedbacks();
+    displayCategoryFeedbacks();
 
     if (document.getElementById("productDetails")) {
       let params = new URLSearchParams(window.location.search);
@@ -1141,6 +1228,7 @@ async function startWebsite() {
         }) || currentProduct.sizes[0];
 
         renderProductDetails();
+        displayProductReviews(currentProduct);
       } else {
         document.getElementById("productDetails").innerHTML =
           `<div class="emptyState">
@@ -1175,3 +1263,363 @@ async function startWebsite() {
 }
 
 startWebsite();
+
+
+// ============================================================
+// LABESNI - Product Feedback System
+// ============================================================
+
+
+const dummyFeedbacks = [
+    {
+        name: "Karim",
+        product: "Essential Cotton Tee",
+        productId: 101,
+        category: "Men",
+        feedback: "Excellent quality! The cotton is soft and comfortable, perfect for everyday wear.",
+        date: "2026-11-20T10:00:00"
+    },
+    {
+        name: "Mohammad",
+        product: "Relaxed Fit Hoodie",
+        productId: 102,
+        category: "Men",
+        feedback: "Really warm and comfortable. The quality is excellent for the price!",
+        date: "2026-11-22T14:30:00"
+    },
+    {
+        name: "Omar",
+        product: "Everyday Straight Jeans",
+        productId: 104,
+        category: "Men",
+        feedback: "I love the fit and the color. They look great and are very comfortable!",
+        date: "2026-11-25T11:15:00"
+    },
+    {
+        name: "Ahmad",
+        product: "Classic Overshirt",
+        productId: 103,
+        category: "Men",
+        feedback: "Great overshirt! The material feels durable, and the design is very stylish.",
+        date: "2026-11-28T16:45:00"
+    },
+    {
+        name: "Maya",
+        product: "Soft Knit Cardigan",
+        productId: 201,
+        category: "Women",
+        feedback: "So soft and elegant! It goes perfectly with almost everything in my wardrobe.",
+        date: "2026-12-01T09:20:00"
+    },
+    {
+        name: "Rita",
+        product: "Minimal Linen Shirt",
+        productId: 202,
+        category: "Women",
+        feedback: "Beautiful shirt! Lightweight, comfortable, and perfect for everyday outfits.",
+        date: "2026-12-03T13:10:00"
+    },
+    {
+        name: "Nour",
+        product: "Wide Leg Trousers",
+        productId: 203,
+        category: "Women",
+        feedback: "Amazing fit! The fabric feels great, and the trousers look very elegant.",
+        date: "2026-12-05T15:40:00"
+    },
+    {
+        name: "Jana",
+        product: "Everyday Shoulder Bag",
+        productId: 204,
+        category: "Women",
+        feedback: "Simple, beautiful, and practical. Exactly what I was looking for!",
+        date: "2026-12-07T12:25:00"
+    }
+];
+
+// -------------------- Last Purchased Item --------------------
+
+// Returns the last item the customer bought, or null if they have no orders.
+// Orders are saved oldest first, so the customer's last order is the newest.
+// The order number is added to the item so we know which purchase it was.
+function getLastPurchasedItem(user) {
+    let userOrders = getOrders().filter(function (order) {
+        return order.email === user.email;
+    });
+
+    if (userOrders.length === 0) return null;
+
+    let lastOrder = userOrders[userOrders.length - 1];
+    let lastItem = lastOrder.items[lastOrder.items.length - 1];
+
+    return {
+        orderNumber: lastOrder.orderNumber,
+        productId: Number(lastItem.productId),
+        name: lastItem.name
+    };
+}
+
+// One purchase = one review.
+// True if this customer already reviewed this item from this order.
+function hasReviewedItem(user, item) {
+    let savedFeedbacks = readStorage("feedbackList", []);
+
+    return savedFeedbacks.some(function (review) {
+        return review.email === user.email &&
+            review.orderNumber === item.orderNumber &&
+            Number(review.productId) === item.productId;
+    });
+}
+
+// -------------------- Setup Feedback Form --------------------
+
+function setupProductFeedback() {
+    let feedbackForm = document.getElementById("productFeedbackForm");
+
+    if (!feedbackForm) return;
+
+    showFeedbackState();
+
+    feedbackForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        sendProductFeedback();
+    });
+}
+
+// Shows the part of the feedback box that fits this customer:
+//  - logged out           -> the whole feedback section is hidden
+//  - no purchase yet      -> "You can share feedback after your first purchase"
+//  - last item reviewed   -> big thank-you (buy again to review again)
+//  - last item not reviewed yet -> the form for that item
+function showFeedbackState(justSent) {
+    let user = getCurrentUser();
+    let feedbackSection = document.getElementById("feedbackSection");
+    let feedbackForm = document.getElementById("productFeedbackForm");
+    let userLine = document.getElementById("feedbackUser");
+    let productLine = document.getElementById("feedbackProductLine");
+    let noOrderPrompt = document.getElementById("feedbackNoOrder");
+    let thanksBox = document.getElementById("feedbackThanks");
+    let thanksText = document.getElementById("feedbackThanksText");
+
+    if (!user) {
+        feedbackSection.hidden = true;
+        return;
+    }
+
+    feedbackSection.hidden = false;
+
+    // Hide everything first, then show only what fits this customer
+    feedbackForm.hidden = true;
+    userLine.hidden = true;
+    noOrderPrompt.hidden = true;
+    thanksBox.hidden = true;
+
+    let lastItem = getLastPurchasedItem(user);
+
+    if (!lastItem) {
+        noOrderPrompt.hidden = false;
+        return;
+    }
+
+    if (hasReviewedItem(user, lastItem)) {
+        // Already reviewed: the product is "used up" until the next purchase
+        thanksText.textContent = justSent
+            ? "Your review of " + lastItem.name + " now appears under Recent reviews. Buy something new to share more feedback."
+            : "You already reviewed " + lastItem.name + ". Buy something new to share more feedback.";
+        thanksBox.hidden = false;
+        return;
+    }
+
+    // Not reviewed yet: show the form for the last item bought
+    showUserLine(userLine, "Posting as", user.name);
+    productLine.textContent = lastItem.name;
+    userLine.hidden = false;
+    feedbackForm.hidden = false;
+}
+
+// -------------------- Send Feedback --------------------
+
+function sendProductFeedback() {
+    let feedbackText = document.getElementById("feedback");
+    let note = document.getElementById("note");
+
+    // The name comes from the signed-in account, not from the form
+    let user = getCurrentUser();
+
+    if (!user) {
+        note.textContent = "Please log in to leave feedback.";
+        return;
+    }
+
+    // The product is the last item the customer bought
+    let lastItem = getLastPurchasedItem(user);
+
+    if (!lastItem) {
+        note.textContent = "You can share feedback after your first purchase.";
+        return;
+    }
+
+    if (hasReviewedItem(user, lastItem)) {
+        showFeedbackState();
+        return;
+    }
+
+    if (!feedbackText.value.trim()) {
+        note.textContent = "Please write your feedback.";
+        return;
+    }
+
+    // Find the product to get its category (Men / Women)
+    let product = products.find(function (item) {
+        return item.id === lastItem.productId;
+    });
+
+    let category = product ? product.category : "";
+
+    let feedbackData = {
+        name: user.name,
+        email: user.email,
+        orderNumber: lastItem.orderNumber,
+        product: lastItem.name,
+        productId: lastItem.productId,
+        category: category,
+        feedback: feedbackText.value.trim(),
+        date: new Date().toISOString()
+    };
+
+    saveProductFeedback(feedbackData);
+
+    // Reset the form and swap it for the big thank-you message
+    feedbackText.value = "";
+    note.textContent = "";
+
+    showFeedbackState(true);
+    displayProductFeedbacks();
+}
+
+// -------------------- Save Feedback --------------------
+
+function saveProductFeedback(newFeedback) {
+    let savedFeedbacks = readStorage("feedbackList", []);
+
+    savedFeedbacks.push(newFeedback);
+
+    localStorage.setItem("feedbackList", JSON.stringify(savedFeedbacks));
+}
+
+// -------------------- Display Reviews --------------------
+
+// Sample reviews + reviews saved in this browser, newest first
+function getAllFeedbacks() {
+    let savedFeedbacks = readStorage("feedbackList", []);
+
+    let allFeedbacks = [
+        ...dummyFeedbacks,
+        ...savedFeedbacks
+    ];
+
+    allFeedbacks.sort(function (a, b) {
+        return new Date(b.date) - new Date(a.date);
+    });
+
+    return allFeedbacks;
+}
+
+// Only the newest reviews are shown in each section
+const MAX_VISIBLE_REVIEWS = 3;
+
+// Builds the review cards inside a container
+// (the list is already sorted newest first, so slice keeps the 3 newest)
+function renderFeedbackCards(container, feedbacks, emptyText) {
+    container.innerHTML = "";
+
+    feedbacks = feedbacks.slice(0, MAX_VISIBLE_REVIEWS);
+
+    if (feedbacks.length === 0) {
+        let empty = document.createElement("p");
+        empty.classList.add("feedbackEmpty");
+        empty.textContent = emptyText;
+        container.appendChild(empty);
+        return;
+    }
+
+    feedbacks.forEach(function (item) {
+        // Class names match .feedbackCard / .feedbackProduct in style.css
+        let card = document.createElement("article");
+        card.classList.add("feedbackCard");
+
+        // Product name from products.json (by id), so it is always clean,
+        // even for older reviews that were saved with "(Men)" / "(Women)"
+        let productRecord = products.find(function (record) {
+            return record.id === Number(item.productId);
+        });
+
+        let productName = document.createElement("p");
+        productName.classList.add("feedbackProduct");
+        productName.textContent = productRecord ? productRecord.name : item.product;
+
+        let name = document.createElement("h3");
+        name.textContent = item.name;
+
+        let message = document.createElement("p");
+        message.textContent = item.feedback;
+
+        let date = document.createElement("p");
+        date.textContent = new Date(item.date).toLocaleDateString();
+
+        card.append(productName, name, message, date);
+        container.appendChild(card);
+    });
+}
+
+// Account page: the most recent reviews of all products
+function displayProductFeedbacks() {
+    let container = document.getElementById("feedbackList");
+
+    if (!container) return;
+
+    renderFeedbackCards(container, getAllFeedbacks(), "No reviews yet.");
+}
+
+// Men / Women pages: only reviews of that category
+// The category comes from data-category on the container ("Men" or "Women")
+function displayCategoryFeedbacks() {
+    let container = document.getElementById("categoryFeedbackList");
+
+    if (!container) return;
+
+    let category = container.dataset.category;
+
+    let categoryFeedbacks = getAllFeedbacks().filter(function (item) {
+        return item.category === category;
+    });
+
+    renderFeedbackCards(
+        container,
+        categoryFeedbacks,
+        "No reviews yet for this collection."
+    );
+}
+
+// Product page: only reviews of the product that is open
+function displayProductReviews(product) {
+    let section = document.getElementById("productReviews");
+    let container = document.getElementById("productFeedbackList");
+
+    if (!section || !container) return;
+
+    let productFeedbacks = getAllFeedbacks().filter(function (item) {
+        return Number(item.productId) === product.id;
+    });
+
+    document.getElementById("productReviewCount").textContent =
+        "(" + productFeedbacks.length + ")";
+
+    renderFeedbackCards(
+        container,
+        productFeedbacks,
+        "No reviews yet for this product. Be the first to share your thoughts from My account."
+    );
+
+    section.hidden = false;
+}
