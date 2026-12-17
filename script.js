@@ -1,4 +1,3 @@
-
 // ============================================================
 // LABESNI - Shared JavaScript for all website pages
 // This file controls products, the cart, accounts, orders, stock and payments.
@@ -567,107 +566,51 @@ function renderAccount() {
 
 // -------------------- Payment interface --------------------
 
-// Add the payment choices to the checkout form automatically.
-function setupPaymentUI(checkoutForm) {
-  if (document.getElementById("paymentSection")) return;
+// Keep only digits, at most 16, with a space after every 4.
+function formatCardNumber(value) {
+  let digits = value.replace(/\D/g, "").slice(0, 16);
+  return digits.replace(/(\d{4})(?=\d)/g, "$1 ");
+}
 
-  let paymentSection = document.createElement("div");
-  paymentSection.id = "paymentSection";
-  paymentSection.style.cssText =
-    "margin:25px 0;padding:20px;border:1px solid #ddd;border-radius:8px;";
+// Keep only 4 digits and put "/" between the month and the year.
+function formatExpiry(value) {
+  let digits = value.replace(/\D/g, "").slice(0, 4);
+  return digits.length > 2 ? digits.slice(0, 2) + "/" + digits.slice(2) : digits;
+}
 
-  paymentSection.innerHTML = `
-    <h2>Payment method</h2>
-    <p style="margin-bottom:15px;color:#777;">
-      Choose how you would like to pay.
-    </p>
+// Reformat an input while typing, without making the cursor jump to the end.
+function formatWhileTyping(input, format) {
+  input.addEventListener("input", function () {
+    let digitsBeforeCursor = input.value
+      .slice(0, input.selectionStart)
+      .replace(/\D/g, "").length;
 
-    <label style="display:block;margin:12px 0;">
-      <input type="radio" name="paymentMethod" value="card" checked>
-      Credit / Debit Card
-    </label>
+    input.value = format(input.value);
 
-    <label style="display:block;margin:12px 0;">
-      <input type="radio" name="paymentMethod" value="wallet">
-      Mobile Wallet
-    </label>
+    let position = 0;
+    let count = 0;
+    while (position < input.value.length && count < digitsBeforeCursor) {
+      if (/\d/.test(input.value[position])) count++;
+      position++;
+    }
+    input.setSelectionRange(position, position);
+  });
+}
 
-    <label style="display:block;margin:12px 0;">
-      <input type="radio" name="paymentMethod" value="cod">
-      Cash on Delivery
-    </label>
-
-    <div id="cardPaymentFields" style="margin-top:20px;">
-      <h3>Demo card details</h3>
-
-      <label for="demoCardNumber">Card number</label>
-      <input id="demoCardNumber" type="text"
-        placeholder="1234 5678 9012 3456"
-        maxlength="19"
-        autocomplete="off"
-        style="display:block;width:100%;padding:12px;margin:8px 0 15px;">
-
-      <label for="demoCardExpiry">Expiry date (MM/YY)</label>
-      <input id="demoCardExpiry" type="text"
-        placeholder="MM/YY"
-        maxlength="5"
-        autocomplete="off"
-        style="display:block;width:100%;padding:12px;margin:8px 0 15px;">
-
-      <label for="demoCardCVV">CVV</label>
-      <input id="demoCardCVV" type="password"
-        placeholder="123"
-        maxlength="4"
-        autocomplete="off"
-        style="display:block;width:100%;padding:12px;margin:8px 0 15px;">
-    </div>
-
-    <div id="walletPaymentFields" style="display:none;margin-top:20px;">
-      <h3>Mobile wallet demo</h3>
-
-      <label for="walletReference">Demo transaction reference</label>
-      <input id="walletReference" type="text"
-        placeholder="Enter any demo reference"
-        autocomplete="off"
-        style="display:block;width:100%;padding:12px;margin:8px 0 15px;">
-
-      <p style="font-size:13px;color:#777;">
-        This is a simulated wallet payment. No real transaction will occur.
-      </p>
-    </div>
-
-    <div id="cashPaymentFields" style="display:none;margin-top:20px;">
-      <p>You will pay the delivery person when your order arrives.</p>
-    </div>
-
-    <p style="font-size:12px;color:#999;margin-top:15px;">
-      DEMO ONLY — Do not enter real card or banking information.
-      No actual payment will be processed.
-    </p>
-  `;
-
-  // Put the payment section before the checkout submit button.
-  let submitButton = checkoutForm.querySelector(
-    'button[type="submit"], input[type="submit"]'
-  );
-
-  if (submitButton) {
-    checkoutForm.insertBefore(paymentSection, submitButton);
-  } else {
-    checkoutForm.appendChild(paymentSection);
-  }
+// Connect the payment fields written in checkout.html.
+function setupPayment() {
+  formatWhileTyping(document.getElementById("demoCardNumber"), formatCardNumber);
+  formatWhileTyping(document.getElementById("demoCardExpiry"), formatExpiry);
+  formatWhileTyping(document.getElementById("demoCardCVV"), function (value) {
+    return value.replace(/\D/g, "").slice(0, 4);
+  });
 
   // Show the fields belonging to the selected payment method.
-  paymentSection.querySelectorAll("input[name='paymentMethod']").forEach(function (radio) {
+  document.querySelectorAll("input[name='paymentMethod']").forEach(function (radio) {
     radio.addEventListener("change", function () {
-      document.getElementById("cardPaymentFields").style.display =
-        this.value === "card" ? "block" : "none";
-
-      document.getElementById("walletPaymentFields").style.display =
-        this.value === "wallet" ? "block" : "none";
-
-      document.getElementById("cashPaymentFields").style.display =
-        this.value === "cod" ? "block" : "none";
+      document.getElementById("cardPaymentFields").hidden = this.value !== "card";
+      document.getElementById("walletPaymentFields").hidden = this.value !== "wallet";
+      document.getElementById("cashPaymentFields").hidden = this.value !== "cod";
     });
   });
 }
@@ -885,8 +828,8 @@ function setupPage() {
   let checkoutForm = document.getElementById("checkoutForm");
 
   if (checkoutForm) {
-    // Create the payment options on the checkout page.
-    setupPaymentUI(checkoutForm);
+    // Add card formatting and payment method switching.
+    setupPayment();
 
     checkoutForm.addEventListener("submit", function (event) {
       event.preventDefault();

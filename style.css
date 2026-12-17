@@ -1433,3 +1433,12 @@ select {
     .faqSection h2 { font-size: 28px; }
     .faqSection summary { font-size: 14px; }
 }
+
+/* Payment section on the checkout page */
+#paymentSection { margin: 25px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+.paymentIntro { margin-bottom: 15px; color: #777; }
+.checkoutForm .paymentChoice { display: flex; align-items: center; gap: 8px; margin: 12px 0; }
+.checkoutForm .paymentChoice input { width: auto; margin: 0; }
+.paymentFields { margin-top: 20px; }
+.paymentFields input { display: block; width: 100%; margin: 8px 0 15px; }
+.paymentNote { margin-top: 15px; font-size: 12px; color: #777; }

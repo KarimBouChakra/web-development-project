@@ -28,6 +28,71 @@
           <label for="customerAddress">Delivery address</label><textarea id="customerAddress" rows="3" required></textarea>
           <label for="discountCode">Discount code</label><div class="discountRow"><input id="discountCode" type="text" placeholder="Enter code"><button type="button" class="lineBtn" id="applyDiscount">APPLY</button></div>
           <p id="discountMsg" class="formMsg"></p>
+          <div id="paymentSection">
+            <h2>Payment method</h2>
+            <p class="paymentIntro">
+              Choose how you would like to pay.
+            </p>
+
+            <label class="paymentChoice">
+              <input type="radio" name="paymentMethod" value="card" checked>
+              Credit / Debit Card
+            </label>
+
+            <label class="paymentChoice">
+              <input type="radio" name="paymentMethod" value="wallet">
+              Mobile Wallet
+            </label>
+
+            <label class="paymentChoice">
+              <input type="radio" name="paymentMethod" value="cod">
+              Cash on Delivery
+            </label>
+
+            <div id="cardPaymentFields" class="paymentFields">
+              <h3>Demo card details</h3>
+
+              <label for="demoCardNumber">Card number</label>
+              <input id="demoCardNumber" inputmode="numeric" type="text"
+                placeholder="1234 5678 9012 3456"
+                maxlength="19"
+                autocomplete="off">
+
+              <label for="demoCardExpiry">Expiry date (MM/YY)</label>
+              <input id="demoCardExpiry" inputmode="numeric" type="text"
+                placeholder="MM/YY"
+                maxlength="5"
+                autocomplete="off">
+
+              <label for="demoCardCVV">CVV</label>
+              <input id="demoCardCVV" inputmode="numeric" type="password"
+                placeholder="123"
+                maxlength="4"
+                autocomplete="off">
+            </div>
+
+            <div id="walletPaymentFields" class="paymentFields" hidden>
+              <h3>Mobile wallet demo</h3>
+
+              <label for="walletReference">Demo transaction reference</label>
+              <input id="walletReference" type="text"
+                placeholder="Enter any demo reference"
+                autocomplete="off">
+
+              <p class="paymentNote">
+                This is a simulated wallet payment. No real transaction will occur.
+              </p>
+            </div>
+
+            <div id="cashPaymentFields" class="paymentFields" hidden>
+              <p>You will pay the delivery person when your order arrives.</p>
+            </div>
+
+            <p class="paymentNote">
+              DEMO ONLY — Do not enter real card or banking information.
+              No actual payment will be processed.
+            </p>
+          </div>
           <button class="darkBtn fullBtn" type="submit">PLACE ORDER</button>
           <p id="checkoutMsg" class="formMsg"></p>
         </form>
